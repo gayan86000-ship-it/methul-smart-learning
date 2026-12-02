@@ -475,13 +475,15 @@ function speakLearningText(text,language='en'){
  const clean=String(text||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,' and ').replace(/\s+/g,' ').trim();
  if(!clean)return;
  const voices=window.speechSynthesis.getVoices();
- const preferred=voices.find(v=>language==='si'?/^si(-|$)/i.test(v.lang):/^en-GB$/i.test(v.lang))||voices.find(v=>language==='si'?/^si/i.test(v.lang):/^en-US$/i.test(v.lang))||voices.find(v=>language==='si'?/^en/i.test(v.lang):/^en/i.test(v.lang));
  // Short chunks prevent long lessons being cut off by some mobile browsers.
  const chunks=clean.match(/[^.!?。！？]+[.!?。！？]?/g)||[clean];
  chunks.join('').length<1&&chunks.push(clean);
  chunks.reduce((chain,part)=>chain.concat(part.trim().match(/[\s\S]{1,190}(?:\s|$)/g)||[part.trim()]),[]).filter(Boolean).forEach(part=>{
+  // Detect Sinhala passages even inside an English subject lesson, and use the matching installed voice.
+  const partLanguage=/[\u0D80-\u0DFF]/.test(part)?'si':language;
+  const preferred=voices.find(v=>partLanguage==='si'?/^si(-|$)/i.test(v.lang):/^en-GB$/i.test(v.lang))||voices.find(v=>partLanguage==='si'?/^si/i.test(v.lang):/^en-US$/i.test(v.lang))||voices.find(v=>partLanguage==='si'?/^en/i.test(v.lang):/^en/i.test(v.lang));
   const utterance=new SpeechSynthesisUtterance(part);
-  utterance.lang=language==='si'?'si-LK':'en-GB';
+  utterance.lang=partLanguage==='si'?'si-LK':'en-GB';
   utterance.rate=learningVoiceRate;
   if(preferred)utterance.voice=preferred;
   window.speechSynthesis.speak(utterance);
