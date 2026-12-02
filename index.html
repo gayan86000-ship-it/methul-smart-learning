@@ -2,7 +2,7 @@
 <html lang="si">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#173b73"><meta name="description" content="Methul Smart Learning - Grade 6 and Grade 7 learning app">
+<meta name="theme-color" content="#173b73"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Methul Smart Learning - Grade 6 and Grade 7 learning app">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>මෙතුල් Smart Learning</title>
 <style>
@@ -12,10 +12,10 @@
 </style>
 </head>
 <body><main class="app">
-<header class="top"><div class="topline"><div class="brand">🎓 මෙතුල් Smart Learning</div><span class="pill">LEARN • PRACTICE • GROW</span></div><h1 id="greeting">ආයුබෝවන්!</h1><p>දවසින් දවස දැනුමෙන් ඉදිරියට යමු.</p></header>
+<header class="top"><div class="topline"><div class="brand">🎓 මෙතුල් Smart Learning</div><span class="pill">METHUL’S LEARNING SPACE</span></div><h1 id="greeting">ආයුබෝවන් මෙතුල්! 👋</h1><p>ඔයාගේම ඉගෙනුම් අවකාශයට සාදරයෙන් පිළිගනිමු. දවසින් දවස දැනුමෙන් ඉදිරියට යමු.</p></header>
 <div class="content">
 <section id="home">
-<div class="section"><div class="sectionhead"><h2>ඔබේ ශ්‍රේණිය තෝරන්න</h2><span class="sub">Select your grade</span></div><div class="grades"><button class="grade active" data-grade="6"><strong>Grade 6</strong><span>6 ශ්‍රේණිය</span></button><button class="grade" data-grade="7"><strong>Grade 7</strong><span>7 ශ්‍රේණිය</span></button></div></div>
+<div class="section"><div class="sectionhead"><h2>මෙතුල්ගේ ශ්‍රේණිය තෝරන්න</h2><span class="sub">Select your grade</span></div><div class="grades"><button class="grade active" data-grade="6"><strong>Grade 6</strong><span>6 ශ්‍රේණිය</span></button><button class="grade" data-grade="7"><strong>Grade 7</strong><span>7 ශ්‍රේණිය</span></button></div></div>
 <div class="section"><div class="sectionhead"><h2>විෂයයන්</h2><span class="sub" id="gradeLabel">Grade 6</span></div><div class="subjects" id="subjects"></div></div>
 <div class="section"><div class="sectionhead"><h2>ඉක්මන් ඉගෙනුම</h2><span class="sub">Quick learning</span></div><div class="quick"><div class="quickcard" data-view="daily"><span class="emoji">⚡</span><b>දෛනික ප්‍රශ්නාවලිය</b><small>Daily quiz</small></div><div class="quickcard" data-view="teacher"><span class="emoji">🤖</span><b>AI ගුරුතුමා</b><small>Ask a question</small></div><div class="quickcard" data-view="progress"><span class="emoji">📊</span><b>ඉගෙනුම් වාර්තාව</b><small>My progress</small></div></div></div>
 </section>
@@ -24,8 +24,8 @@
 <section id="quizView" class="hidden"><button class="back" id="backQuiz">← ආපසු</button><div class="panel"><div class="sub" id="quizCount"></div><h2 id="question"></h2><div id="answers"></div><p id="feedback" aria-live="polite"></p><button class="action hidden" id="nextQuestion">ඊළඟ ප්‍රශ්නය</button></div></section>
 <section id="daily" class="hidden"><button class="back" data-home>← මුල් පිටුව</button><div class="panel"><h2>⚡ අද දවසේ ප්‍රශ්නය</h2><p>සරල ප්‍රශ්න කිහිපයකින් ඔබේ දැනුම පරීක්ෂා කරගන්න.</p><button class="action" id="startDaily">ප්‍රශ්නාවලිය ආරම්භ කරන්න</button></div></section>
 <section id="teacher" class="hidden"><button class="back" data-home>← මුල් පිටුව</button><div class="panel"><h2>🤖 AI ගුරුතුමා</h2><p>ඔබට තේරෙන්නේ නැති පාඩම හෝ ප්‍රශ්නය ලියන්න. මෙම මුල් සංස්කරණයේදී මූලික ඉගෙනුම් මඟපෙන්වීම් ලබාදේ.</p><input class="field" id="askInput" placeholder="ඔබේ ප්‍රශ්නය මෙතැන ලියන්න"><button class="action" id="askButton">පිළිතුර ලබාගන්න</button><p id="teacherAnswer" class="callout hidden"></p><p class="sub">සටහන: සජීවී AI සේවාව සම්බන්ධ කිරීම ඉදිරි අදියරකදී සිදුකරනු ඇත.</p></div></section>
-<section id="progress" class="hidden"><button class="back" data-home>← මුල් පිටුව</button><div class="panel"><h2>📊 මගේ ඉගෙනුම් වාර්තාව</h2><p>සම්පූර්ණ කළ පාඩම්: <b id="completed">0</b></p><p>ලබාගත් ලකුණු: <b id="score">0</b></p><div class="progress"><i id="progressBar"></i></div><p class="sub">මෙම දත්ත මෙම දුරකථනයේම සුරැකේ.</p></div></section>
-<div class="footer">මෙතුල් Smart Learning • Learning made simple</div>
+<section id="progress" class="hidden"><button class="back" data-home>← මුල් පිටුව</button><div class="panel"><h2>📊 මගේ ඉගෙනුම් වාර්තාව</h2><p>සම්පූර්ණ කළ පාඩම්: <b id="completed">0</b></p><p>ලබාගත් ලකුණු: <b id="score">0</b></p><div class="progress"><i id="progressBar"></i></div><p class="sub">මෙය දැනට මෙතුල් වෙනුවෙන් සකස් කළ තනි පරිශීලක යෙදුමකි. ගිණුමක් අවශ්‍ය නැත. ඉගෙනුම් දත්ත භාවිත කරන මෙම උපාංගයේම සුරැකේ.</p></div></section>
+<div class="footer">මෙතුල් Smart Learning • Made for Methul<br>Grade 6–7 learning space</div>
 </div>
 <nav class="nav"><button class="active" data-view="home"><strong>⌂</strong>මුල් පිටුව</button><button data-view="daily"><strong>⚡</strong>Quiz</button><button data-view="teacher"><strong>🤖</strong>ගුරුතුමා</button><button data-view="progress"><strong>▥</strong>වාර්තා</button></nav>
 </main>
