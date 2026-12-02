@@ -263,6 +263,7 @@ const $=id=>document.getElementById(id);
 function save(){localStorage.setItem('methulStats',JSON.stringify(stats));localStorage.setItem('methulSubjectStats',JSON.stringify(subjectStats))}
 let completedLessons=JSON.parse(localStorage.getItem('methulCompletedLessons')||'[]');
 if(!Array.isArray(completedLessons))completedLessons=[];
+if(localStorage.getItem('methulLessonBankVersion')!=='2'){const changedBanks=['6-math','6-science','6-history','6-ict','6-civics','7-math','7-science','7-history','7-ict','7-civics'];completedLessons=completedLessons.filter(key=>!changedBanks.some(prefix=>key.startsWith(prefix+'-')));localStorage.setItem('methulCompletedLessons',JSON.stringify(completedLessons));localStorage.setItem('methulLessonBankVersion','2');}
 function lessonKey(subject,index){return grade+'-'+subject+'-'+index}
 function isLessonDone(subject,index){return completedLessons.includes(lessonKey(subject,index))}
 function markLessonDone(subject,index){const key=lessonKey(subject,index);if(!completedLessons.includes(key)){completedLessons.push(key);localStorage.setItem('methulCompletedLessons',JSON.stringify(completedLessons));}updateProgress();openSubject(subject)}
