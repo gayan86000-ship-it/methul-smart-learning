@@ -21,7 +21,7 @@ A mobile-first learning app for Methul, supporting Grade 6 and Grade 7.
 - Recent quiz accuracy and subject-level practice indicators
 - Direct official e-Thaksalawa course links for each selected grade and subject
 - Printable progress report and JSON backup/restore
-- AI teacher endpoint (daily free-use limit applies)
+- AI teacher endpoint (8 questions/day app limit; optional Gemini API provider, Cloudflare Workers AI fallback)
 - Links to official Ministry of Education e-Thaksalawa resources
 - Installable PWA and offline app shell
 
@@ -38,8 +38,8 @@ Use the official e-Thaksalawa course catalogues for the correct grade and medium
 Use the official catalogue for the current sequence, teacher instructions and available past papers.
 
 ## Important curriculum note
-The app's lesson library is being expanded in stages. The lessons written inside the app are original study explanations and practice activities; they are not a complete or officially certified copy of every lesson in the national syllabus yet. The full topic-by-topic coverage must be checked against the correct grade, medium and current Ministry/NIE textbook or module. Official e-Thaksalawa resources are linked rather than copied wholesale. Grade 6 curriculum changes scheduled for 2027 also need to be reflected when the new official modules are released.
+The app's lesson library is being expanded in stages. The lessons written inside the app are original study explanations and practice activities; they are not a complete or officially certified copy of every lesson in the national syllabus yet. The full topic-by-topic coverage must be checked against the correct grade, medium and current Ministry/NIE textbook or module. Official e-Thaksalawa resources are linked rather than copied wholesale. For the 2026 school year, this app must follow the existing Grade 6 and Grade 7 syllabuses. The Cabinet decision of 2026-09-28 postponed the Grade 6 reform rollout to 2027; new Grade 6 modules must not be mixed into 2026 lessons. Topic-by-topic official syllabus mapping is still in progress.
 
-Progress is stored locally on the device. Use the JSON backup control before changing phones or clearing browser data. Cloud sync and a parent dashboard are not yet available. The AI teacher is configured as a separate service and should not be considered fully verified until a live end-to-end test succeeds.
+Progress is stored locally on the device. Use the JSON backup control before changing phones or clearing browser data. Cloud sync and a parent dashboard are not yet available. The AI teacher runs as a separate Cloudflare Worker. Gemini API support is deployed but requires the owner to add a GEMINI_API_KEY Worker secret before Gemini becomes active; until then the app uses the existing Cloudflare Workers AI provider. Live end-to-end Gemini testing remains pending.
 
 This project is independent of all Alawala Aluminium repositories.
