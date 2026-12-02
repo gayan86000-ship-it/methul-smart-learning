@@ -129,8 +129,9 @@ buildLessonPractice = function(lesson, subjectId) {
  const level=i=>Math.floor(i/10), n=i=>i%10+1;
  function add(q,ans,w1,w2,ex){
    const A=String(ans), wrong=[String(w1),String(w2)];
-   if(wrong[0]===A)wrong[0]=String(A+' + 1');
-   if(wrong[1]===A||wrong[1]===wrong[0])wrong[1]=String(A+' + 2');
+   const alternate=(value,step)=>{const m=value.match(/^(-?\\d+(?:\\.\\d+)?)(.*)$/);return m?String(Number(m[1])+step)+m[2]:(step===1?'Not '+value:'Other than '+value);};
+   if(wrong[0]===A)wrong[0]=alternate(A,1);
+   if(wrong[1]===A||wrong[1]===wrong[0])wrong[1]=alternate(A,2);
    const raw=[A,wrong[0],wrong[1]], shift=out.length%3, opts=raw.slice(shift).concat(raw.slice(0,shift));
    out.push({q,a:opts,correct:opts.indexOf(A),explain:ex,difficulty:level(out.length)<1?'Easy':level(out.length)<2?'Medium':'Challenge'});
  }
@@ -164,7 +165,7 @@ buildLessonPractice = function(lesson, subjectId) {
   } else if(/angle/.test(t)){
    if(i%3===0){const a=35+(k*4)%120,ans=180-a;add('One angle on a straight line is '+a+'°. Find the adjacent angle.',ans+'°',a+'°',(180+a)+'°','Angles on a straight line add to 180°: 180° − '+a+'° = '+ans+'°.');}
    else if(i%3===1){const a=20+k*5,ans=360-a;add('An angle around a point is '+a+'°. What is the remaining angle?',ans+'°',(180-a)+'°',a+'°','Angles around a point add to 360°: 360° − '+a+'° = '+ans+'°.');}
-   else {const a=25+(k%20)*7,ans=a<90?'Acute':a===90?'Right':a<180?'Obtuse':'Straight';add('An angle of '+a+'° is which type?',ans,'Acute','Right',a+'° is '+ans.toLowerCase()+'.');}
+   else {const a=25+(k%20)*7,ans=a<90?'Acute':'Obtuse',wrong1=ans==='Acute'?'Obtuse':'Acute';add('An angle of '+a+'° is which type?',ans,wrong1,'Right',a+'° is '+ans.toLowerCase()+'.');}
   } else if(/direction/.test(t)){
    const dirs=['North','North-East','East','South-East','South','South-West','West','North-West'];
    const face=dirs[(baseK-1)%8],idx=dirs.indexOf(face),degrees=45*k,steps=k%8,ans=dirs[(idx+steps)%8];
