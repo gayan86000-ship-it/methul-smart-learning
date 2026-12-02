@@ -482,7 +482,7 @@ function practiseSpeaking(word,boxId){
  box.textContent='🎙️ දැන් “'+word+'” කියන්න. Microphone අවසරය ඉල්ලුවහොත් Allow කරන්න.';
  recognition.onresult=e=>{
   const heard=Array.from(e.results[0]).map(x=>x.transcript).join(' ').trim();
-  const clean=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().replace(/\\s+/g,' ');
+  const clean=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,' ');
   const ok=clean(heard)===clean(word)||clean(heard).includes(clean(word));
   box.textContent=(ok?'✅ හොඳයි! ':'🔁 නැවත උත්සාහ කරමු. ')+'ඔබ කීවේ: “'+heard+'” • ඉලක්ක වචනය: “'+word+'”';
  };
