@@ -1,0 +1,29 @@
+name: Publish Methul APK Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the successful APK build
+        uses: actions/download-artifact@v4
+        with:
+          name: methul-senula-debug-apk-v2
+          path: release-files
+          repository: ${{ github.repository }}
+          run-id: 46866719200
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish APK as a GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create methul-v2.0.0 release-files/app-debug.apk \
+            --title "Methul Smart Learning v2.0.0" \
+            --notes "Android debug APK built successfully from the Methul Smart Learning project. Install on an Android device. SHA-256: 3c3bd201c6dc950b8b4c9f749854808b04f3bc54103ab650771a5a3bbefedc2c"
