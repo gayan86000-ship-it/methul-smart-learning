@@ -813,7 +813,7 @@ $('engMic').onclick=()=>{
  if(!SR){$('engStatus').textContent='මෙම browser එකේ Voice input සහාය නැහැ. Chrome භාවිත කරන්න, නැත්නම් ටයිප් කරන්න.';return;}
  if(engListening){engRecognition.stop();return;}
  engRecognition=new SR();engRecognition.lang=$('engVoice').value;engRecognition.interimResults=true;engRecognition.continuous=false;engListening=true;$('engMic').textContent='⏹️';$('engStatus').textContent='Listening... Speak in English.';
- engRecognition.onresult=e=>{let transcript='';for(let i=e.resultIndex;i<e.results.length;i++)transcript+=e.results[i][0].transcript;$('engInput').value=transcript;if(e.results[i]?.isFinal){}};
+ engRecognition.onresult=e=>{let transcript='',finalText=false;for(let i=e.resultIndex;i<e.results.length;i++){transcript+=e.results[i][0].transcript;if(e.results[i].isFinal)finalText=true;}$('engInput').value=transcript;if(finalText)$('engStatus').textContent='ඔබේ කතාව හඳුනාගත්තා. Send ඔබා AI ගුරුවරයාට යවන්න.';};
  engRecognition.onerror=e=>{$('engStatus').textContent=e.error==='not-allowed'?'Microphone permission ලබා දෙන්න.':'Voice input error: '+e.error};
  engRecognition.onend=()=>{engListening=false;$('engMic').textContent='🎙️';if($('engInput').value.trim())engStatusAfterVoice()};
  engRecognition.start();
