@@ -275,11 +275,12 @@ function buildGradeSixKnowledgePractice(lesson) {
    out.push({q,a:answers,correct:answers.indexOf(c.word),explain:'පාඩමේ අන්තර්ගත වාක්‍යය අනුව නිවැරදි වචනය “'+c.word+'” යි.',difficulty:i<14?'Easy':i<28?'Medium':'Challenge',_subject:lesson._subject||'other'});
   }
  }
- if(out.length<20){
+ const uniqueOut=out.filter((q,i,arr)=>arr.findIndex(x=>x.q===q.q)===i);
+ if(uniqueOut.length<20){
   const base=_buildLessonPracticeBeforeGrade6Expansion(lesson,lesson._subject||'');
-  base.forEach((q,i)=>{if(out.length<30)out.push({...q,difficulty:i<10?'Easy':i<20?'Medium':'Challenge'});});
+  base.forEach((q,i)=>{if(uniqueOut.length<40&&!uniqueOut.some(x=>x.q===q.q))uniqueOut.push({...q,difficulty:i<10?'Easy':i<20?'Medium':'Challenge'});});
  }
- return out.length?out:_buildLessonPracticeBeforeGrade6Expansion(lesson,lesson._subject||'');
+ return uniqueOut.length?uniqueOut:_buildLessonPracticeBeforeGrade6Expansion(lesson,lesson._subject||'');
 }
 buildLessonPractice = function(lesson, subjectId) {
  if(typeof grade!=='undefined' && grade===6 && subjectId!=='math') {
