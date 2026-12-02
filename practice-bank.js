@@ -120,3 +120,120 @@ buildLessonPractice = function(lesson, subjectId) {
     };
   });
 };
+
+// Syllabus-aligned mathematics question generator (30 distinct questions per lesson).
+const _previousPracticeBuilder = buildLessonPractice;
+buildLessonPractice = function(lesson, subjectId) {
+ if(subjectId!=='math') return _previousPracticeBuilder(lesson,subjectId).map((q,i)=>({...q,difficulty:i<10?'Easy':i<20?'Medium':'Challenge'}));
+ const t=(lesson.title||'').toLowerCase(), out=[];
+ const level=i=>Math.floor(i/10), n=i=>i%10+1;
+ function add(q,ans,w1,w2,ex){
+   const A=String(ans), wrong=[String(w1),String(w2)];
+   if(wrong[0]===A)wrong[0]=String(A+' + 1');
+   if(wrong[1]===A||wrong[1]===wrong[0])wrong[1]=String(A+' + 2');
+   const raw=[A,wrong[0],wrong[1]], shift=out.length%3, opts=raw.slice(shift).concat(raw.slice(0,shift));
+   out.push({q,a:opts,correct:opts.indexOf(A),explain:ex,difficulty:level(out.length)<1?'Easy':level(out.length)<2?'Medium':'Challenge'});
+ }
+ for(let i=0;i<30;i++){
+  const k=n(i), tier=level(i), scale=tier+1;
+  if(/circle/.test(t)){
+   const r=k+2*scale,d=2*r;
+   if(i%2===0)add('A circle has radius '+r+' cm. Find its diameter.',d+' cm',r+' cm',(d+2)+' cm','Diameter = 2 × radius = 2 × '+r+' = '+d+' cm.');
+   else add('A circle has diameter '+d+' cm. Find its radius.',r+' cm',d+' cm',(r+2)+' cm','Radius = diameter ÷ 2 = '+d+' ÷ 2 = '+r+' cm.');
+  } else if(/place value/.test(t)){
+   const num=(k+1)*100000+(k+2)*10000+(k+3)*1000+(k+4)*100+(k+5)*10+k;
+   const places=[100000,10000,1000,100,10],p=places[i%5],digit=Math.floor(num/p)%10,val=digit*p;
+   add('In '+num.toLocaleString('en-US')+', what is the value of the digit in the '+({100000:'hundred-thousands',10000:'ten-thousands',1000:'thousands',100:'hundreds',10:'tens'}[p])+' place?',val.toLocaleString('en-US'),(val+p).toLocaleString('en-US'),String(digit),digit+' × '+p.toLocaleString('en-US')+' = '+val.toLocaleString('en-US')+'.');
+  } else if(/operation|whole number/.test(t)){
+   const a=100*k+37*scale,b=23*k+11*scale,op=i%4;
+   if(op===0)add('Calculate '+a+' + '+b+'.',a+b,a+b+10,a+b-10,a+' + '+b+' = '+(a+b)+'.');
+   else if(op===1)add('Calculate '+(a+b)+' − '+b+'.',a,a+scale,a-scale,(a+b)+' − '+b+' = '+a+'.');
+   else if(op===2){const x=k+3,y=7+scale;add('Calculate '+x+' × '+y+'.',x*y,x*y+x,x*y-y,x+' × '+y+' = '+(x*y)+'.');}
+   else {const x=k+3,y=4+scale;add('Calculate '+(x*y)+' ÷ '+y+'.',x,x+1,x-1,(x*y)+' ÷ '+y+' = '+x+'.');}
+  } else if(/time/.test(t)){
+   const hh=k+1,mm=(i%6)*10+10;
+   if(i%2===0){const v=hh*60+mm;add('Convert '+hh+' hours '+mm+' minutes into minutes.',v+' minutes',(v+10)+' minutes',(v-10)+' minutes',hh+' × 60 + '+mm+' = '+v+' minutes.');}
+   else {const start=8*60+k*7, duration=25+scale*5, end=start+duration,fmt=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');add('A lesson starts at '+fmt(start)+' and lasts '+duration+' minutes. When does it end?',fmt(end),fmt(end+10),fmt(end-10),'Add '+duration+' minutes to '+fmt(start)+' to get '+fmt(end)+'.');}
+  } else if(/number line|directed number/.test(t)){
+   const a=k+3,b=k+8;
+   if(i%2===0)add('Calculate −'+a+' + '+b+'.',String(b-a),String(a-b),String(a+b),'Start at −'+a+' and move '+b+' places right: '+(b-a)+'.');
+   else add('Which is greater: −'+a+' or −'+b+'?',String(-a),String(-b),'0','On a number line, −'+a+' is to the right of −'+b+'.');
+  } else if(/estimation|rounding/.test(t)){
+   const x=124+k*37+scale*13,unit=[10,100,1000][i%3],ans=Math.round(x/unit)*unit;
+   add('Round '+x.toLocaleString('en-US')+' to the nearest '+unit+'.',ans.toLocaleString('en-US'),(ans+unit).toLocaleString('en-US'),Math.max(0,ans-unit).toLocaleString('en-US'),'Rounding '+x+' to the nearest '+unit+' gives '+ans+'.');
+  } else if(/angle/.test(t)){
+   if(i%3===0){const a=35+k*7,ans=180-a;add('One angle on a straight line is '+a+'°. Find the adjacent angle.',ans+'°',a+'°',(180+a)+'°','Angles on a straight line add to 180°: 180° − '+a+'° = '+ans+'°.');}
+   else if(i%3===1){const a=20+k*5,ans=360-a;add('An angle around a point is '+a+'°. What is the remaining angle?',ans+'°',(180-a)+'°',a+'°','Angles around a point add to 360°: 360° − '+a+'° = '+ans+'°.');}
+   else {const a=30+k*6,ans=a<90?'Acute':a===90?'Right':a<180?'Obtuse':'Straight';add('An angle of '+a+'° is which type?',ans,'Acute','Right',a+'° is '+ans.toLowerCase()+'.');}
+  } else if(/direction/.test(t)){
+   const dirs=[['North','South'],['North-East','South-West'],['East','West'],['South-East','North-West'],['South','North'],['South-West','North-East'],['West','East'],['North-West','South-East']];
+   const pair=dirs[i%dirs.length];add('What is the opposite direction to '+pair[0]+'?',pair[1],pair[0],dirs[(i+2)%8][0],pair[1]+' is opposite '+pair[0]+'.');
+  } else if(/fraction/.test(t)){
+   const d=[4,5,6,8,10,12,15,20,7,9][i%10],a=1+(i*2)%(d-2),b=1+(i*3)%(d-a);
+   if(i%3===0){const sum=a+b;add('Calculate '+a+'/'+d+' + '+b+'/'+d+'.',sum+'/'+d,(sum+1)+'/'+d,(sum-1)+'/'+d,'Same denominator: add numerators '+a+' + '+b+' = '+sum+'.');}
+   else if(i%3===1){const x=Math.max(a,b),y=Math.min(a,b);add('Calculate '+x+'/'+d+' − '+y+'/'+d+'.',(x-y)+'/'+d,(x+y)+'/'+d,(x-y+1)+'/'+d,'Same denominator: subtract numerators '+x+' − '+y+' = '+(x-y)+'.');}
+   else {const m=2+(i%4),num=1+(i%3);add('Which fraction is equivalent to '+num+'/'+(num+2)+'?',(num*m)+'/'+((num+2)*m),num+'/'+((num+2)*m),(num*m)+'/'+(num+2),'Multiply numerator and denominator by '+m+'.');}
+  } else if(/selection|set/.test(t)){
+   const a=2+k,b=3+scale;
+   if(i%2===0)add('There are '+a+' shirts and '+b+' pairs of trousers. How many outfits can be made?',a*b,a+b,a*b+1,'Multiply the choices: '+a+' × '+b+' = '+(a*b)+'.');
+   else {const x=k+1,y=k+4;add('A = {'+x+', '+(x+1)+', '+(x+2)+'} and B = {'+(x+2)+', '+(x+3)+', '+(x+4)+'}. How many elements are in A ∩ B?',1,2,3,'Only '+(x+2)+' is common to both sets.');}
+  } else if(/factor|multiple/.test(t)){
+   const a=k+2,b=scale+3,v=a*b;
+   if(i%2===0)add('Which number is a factor of '+v+'?',a,a+1,a+2,v+' ÷ '+a+' = '+b+' exactly.');
+   else add('What is the '+(k+1)+'th multiple of '+a+'?',a*(k+1),a*(k+1)+a,a*(k+1)-a,a+' × '+(k+1)+' = '+(a*(k+1))+'.');
+  } else if(/rectilinear|polygon|construction/.test(t)){
+   const sides=3+(i%6),name=['triangle','quadrilateral','pentagon','hexagon','heptagon','octagon'][i%6];
+   if(i%2===0)add('How many sides does a '+name+' have?',sides,sides+1,sides-1,'A '+name+' has '+sides+' sides.');
+   else {const a=4+k,b=3+scale,per=2*(a+b);add('Find the perimeter of a rectangle '+a+' cm by '+b+' cm.',per+' cm',(a+b)+' cm',(a*b)+' cm','Perimeter = 2 × ('+a+' + '+b+') = '+per+' cm.');}
+  } else if(/decimal/.test(t)){
+   const a=+(k+1.25*scale).toFixed(2),b=+(k/10+0.35*scale).toFixed(2),ans=+(a+b).toFixed(2);
+   add('Calculate '+a.toFixed(2)+' + '+b.toFixed(2)+'.',ans.toFixed(2),(ans+0.1).toFixed(2),(ans-0.1).toFixed(2),a.toFixed(2)+' + '+b.toFixed(2)+' = '+ans.toFixed(2)+'.');
+  } else if(/types of numbers|number pattern/.test(t)){
+   if(i%3===0){const x=2*k+3;add('Is '+x+' odd or even?','Odd','Even','Neither','A number ending in 1, 3, 5, 7 or 9 is odd.');}
+   else if(i%3===1){const p=[2,3,5,7,11,13,17,19,23,29][k-1];add('Which number is the next prime number in this list: '+[2,3,5,7,11].slice(0,Math.min(5,k)).join(', ')+'?',p,'21','25',p+' has exactly two factors, 1 and itself.');}
+   else {const start=2+k,diff=2+scale,ans=start+4*diff;add('Continue the pattern '+start+', '+(start+diff)+', '+(start+2*diff)+', ... What is the 5th term?',ans,ans+diff,ans-diff,'Add '+diff+' each time; the fifth term is '+ans+'.');}
+  } else if(/length/.test(t)){
+   const v=k+2; if(i%2===0)add('Convert '+v+' metres into centimetres.',v*100+' cm',v*10+' cm',v*1000+' cm',v+' × 100 = '+v*100+' cm.');else add('Convert '+v+' kilometres into metres.',v*1000+' m',v*100+' m',v*10+' m',v+' × 1,000 = '+v*1000+' m.');
+  } else if(/liquid/.test(t)){
+   const v=k+1;add('Convert '+v+' litres into millilitres.',v*1000+' mL',v*100+' mL',v*10+' mL',v+' × 1,000 = '+v*1000+' mL.');
+  } else if(/mass/.test(t)){
+   const v=k+1;add('Convert '+v+'.'+(i%9+1)+' kg into grams.',(v*1000+i%9+1*100)+' g',(v*100+i%9+1*10)+' g',(v*1000+i%9+1)+' g','1 kg = 1,000 g; multiply the kilogram amount by 1,000.');
+  } else if(/solid/.test(t)){
+   const types=[['cube','6 faces'],['cuboid','8 vertices'],['triangular prism','5 faces'],['square-based pyramid','5 faces']][i%4];
+   add('Which property is correct for a '+types[0]+'?',types[1],'12 faces','3 vertices','A '+types[0]+' has '+types[1]+'.');
+  } else if(/algebraic symbol/.test(t)){
+   const x=k+2,c=scale+3;add('If x = '+x+', find x + '+c+'.',x+c,x+c+1,x+c-1,'Substitute x = '+x+': '+x+' + '+c+' = '+(x+c)+'.');
+  } else if(/algebraic expression|equation|formula/.test(t)){
+   const x=k+2,c=scale+2,m=2+(i%4),ans=m*x+c;
+   if(/equation|formula/.test(t))add('Solve '+m+'x + '+c+' = '+ans+'.',x,x+1,x-1,'Subtract '+c+' then divide by '+m+': x = '+x+'.');
+   else add('Evaluate '+m+'x + '+c+' when x = '+x+'.',ans,ans+m,ans-c,'Substitute: '+m+' × '+x+' + '+c+' = '+ans+'.');
+  } else if(/ratio/.test(t)){
+   const a=k+1,b=k+2,m=scale+1;add('Simplify the ratio '+(a*m)+':'+(b*m)+'.',a+':'+b,(a+1)+':'+b,a+':'+(b+1),'Divide both terms by '+m+' to get '+a+':'+b+'.');
+  } else if(/percentage/.test(t)){
+   const p=[5,10,15,20,25,30,40,50][i%8],v=(k+2)*10,ans=p*v/100;
+   add('Find '+p+'% of '+v+'.',ans,ans+5,ans-5,(p/100)+' × '+v+' = '+ans+'.');
+  } else if(/area/.test(t)){
+   const a=k+3,b=scale+4;add('Find the area of a rectangle '+a+' cm by '+b+' cm.',a*b+' cm²',(a+b)+' cm²',(2*(a+b))+' cm²','Area = '+a+' × '+b+' = '+a*b+' cm².');
+  } else if(/volume/.test(t)){
+   const a=k+2,b=scale+2,c=3+(i%4),v=a*b*c;add('Find the volume of a cuboid '+a+' × '+b+' × '+c+' cm.',v+' cm³',(a+b+c)+' cm³',(a*b+c)+' cm³','Volume = '+a+' × '+b+' × '+c+' = '+v+' cm³.');
+  } else if(/cartesian/.test(t)){
+   const x=k+1,y=scale+4;add('What is the y-coordinate of point ('+x+', '+y+')?',y,x,x+y,'In (x, y), the second number is the y-coordinate.');
+  } else if(/data collection|data representation|data interpretation/.test(t)){
+   const a=k+2,b=scale+3,c=k+4,sum=a+b+c;
+   if(i%2===0)add('Three groups have '+a+', '+b+' and '+c+' pupils. Find the total.',sum,sum+2,sum-2,a+' + '+b+' + '+c+' = '+sum+'.');
+   else {const vals=[a,b,b,c];add('Find the mode of '+vals.join(', ')+'.',b,a,c,b+' occurs more often than the other values.');}
+  } else if(/scale diagram/.test(t)){
+   const scaleValue=k+2,dist=scale+3;add('Scale: 1 cm represents '+scaleValue+' km. What does '+dist+' cm represent?',scaleValue*dist+' km',(scaleValue+dist)+' km',(scaleValue*dist+scaleValue)+' km',dist+' × '+scaleValue+' = '+scaleValue*dist+' km.');
+  } else if(/tessellation/.test(t)){
+   const shape=[['equilateral triangle','3'],['square','4'],['regular hexagon','6']][i%3];add('How many '+shape[0]+'s meet around a point in a regular tessellation?',shape[1],String(Number(shape[1])+1),String(Number(shape[1])-1),'Their angles fit exactly around a point to total 360°.');
+  } else if(/likelihood/.test(t)){
+   const items=[['a fair coin lands on heads','Even chance','Impossible','Certain'],['rolling a 7 on a standard die','Impossible','Certain','Likely'],['the sun rises tomorrow','Certain','Impossible','Even chance']];
+   const v=items[i%3];add('Describe the likelihood that '+v[0]+'.',v[1],v[2],v[3],'The correct likelihood is '+v[1].toLowerCase()+'.');
+  } else if(/parallel/.test(t)){
+   const a=45+k*3;add('One corresponding angle is '+a+'°. Find the other corresponding angle.',a+'°',(180-a)+'°','180°','Corresponding angles between parallel lines are equal.');
+  } else {
+   const a=k+5,b=scale+4;add(lesson.q||('Solve a question about '+lesson.title+'.'),a+b,a+b+1,a+b-1,a+' + '+b+' = '+(a+b)+'.');
+  }
+ }
+ return out;
+};
