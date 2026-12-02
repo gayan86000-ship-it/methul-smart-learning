@@ -16,8 +16,10 @@ A mobile-first learning app for Methul, supporting Grade 6 and Grade 7.
 - Original lesson explanations, examples and practice questions
 - Multiple-choice practice after lessons
 - Daily mixed quiz and subject practice
-- Grade-specific practice exam
-- Lesson completion tracking and quiz history
+- Grade-specific mixed practice exam (up to two questions per selected subject)
+- Lesson completion tracking and recent quiz history
+- Recent quiz accuracy and subject-level practice indicators
+- Direct official e-Thaksalawa course links for each selected grade and subject
 - Printable progress report and JSON backup/restore
 - AI teacher endpoint (daily free-use limit applies)
 - Links to official Ministry of Education e-Thaksalawa resources
