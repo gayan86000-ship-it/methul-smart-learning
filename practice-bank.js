@@ -173,7 +173,7 @@ buildLessonPractice = function(lesson, subjectId) {
    const d=[4,5,6,8,10,12,15,20,7,9][(baseK-1+tier*3)%10],a=1+(baseK*2+tier*3)%(d-2),b=1+(baseK*3+tier*5)%(d-a);
    if(i%3===0){const sum=a+b;add('Calculate '+a+'/'+d+' + '+b+'/'+d+'.',sum+'/'+d,(sum+1)+'/'+d,(sum-1)+'/'+d,'Same denominator: add numerators '+a+' + '+b+' = '+sum+'.');}
    else if(i%3===1){const x=Math.max(a,b),y=Math.min(a,b);add('Calculate '+x+'/'+d+' − '+y+'/'+d+'.',(x-y)+'/'+d,(x+y)+'/'+d,(x-y+1)+'/'+d,'Same denominator: subtract numerators '+x+' − '+y+' = '+(x-y)+'.');}
-   else {const m=2+(i%4),num=1+(i%3);add('Which fraction is equivalent to '+num+'/'+(num+2)+' when both terms are multiplied by '+m+'?',(num*m)+'/'+((num+2)*m),num+'/'+((num+2)*m),(num*m)+'/'+(num+2),'Multiply numerator and denominator by '+m+'.');}
+   else {const m=2+k,num=1+((baseK+tier)%3);add('Which fraction is equivalent to '+num+'/'+(num+2)+' when both terms are multiplied by '+m+'?',(num*m)+'/'+((num+2)*m),num+'/'+((num+2)*m),(num*m)+'/'+(num+2),'Multiply numerator and denominator by '+m+'.');}
   } else if(/selection|set/.test(t)){
    const a=2+k,b=3+scale;
    if(i%2===0)add('There are '+a+' shirts and '+b+' pairs of trousers. How many outfits can be made?',a*b,a+b,a*b+1,'Multiply the choices: '+a+' × '+b+' = '+(a*b)+'.');
