@@ -17,6 +17,9 @@ A mobile-first, single-student learning app prepared for Methul. It supports Gra
 2. Open the published HTTPS website in Google Chrome on the Android phone.
 3. Tap **App Install** when it appears. If it does not appear, use Chrome's menu → **Install app** or **Add to Home screen**.
 
+## Android APK build
+A GitHub Actions workflow is configured to build a debug APK whenever the app files change on the main branch. It also supports manual runs from the repository's Actions tab. When a build succeeds, download the `methul-smart-learning-debug-apk` artifact from that workflow run. This is a debug/installable test build, not a Play Store release.
+
 ## Important
 This is a working learning-app foundation, not yet a complete official Sri Lankan syllabus. The lessons currently included are sample learning material and should be expanded and checked against the current Grade 6 and Grade 7 curriculum. Progress is stored locally on the device; it does not yet sync to a parent phone. The AI Teacher is a placeholder, not a live AI service. The full official syllabus, verified past-paper library, parent PIN/report access, cross-device cloud sync, live AI integration and a native APK build are still future stages. The JSON backup can be downloaded from the progress report and stored or shared manually.
 
