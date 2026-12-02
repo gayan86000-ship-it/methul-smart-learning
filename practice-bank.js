@@ -135,7 +135,7 @@ buildLessonPractice = function(lesson, subjectId) {
    out.push({q,a:opts,correct:opts.indexOf(A),explain:ex,difficulty:level(out.length)<1?'Easy':level(out.length)<2?'Medium':'Challenge'});
  }
  for(let i=0;i<30;i++){
-  const k=n(i), tier=level(i), scale=tier+1;
+  const baseK=n(i), tier=level(i), k=baseK+tier*10, scale=tier+1;
   if(/circle/.test(t)){
    const r=k+2*scale,d=2*r;
    if(i%2===0)add('A circle has radius '+r+' cm. Find its diameter.',d+' cm',r+' cm',(d+2)+' cm','Diameter = 2 × radius = 2 × '+r+' = '+d+' cm.');
@@ -164,12 +164,15 @@ buildLessonPractice = function(lesson, subjectId) {
   } else if(/angle/.test(t)){
    if(i%3===0){const a=35+k*7,ans=180-a;add('One angle on a straight line is '+a+'°. Find the adjacent angle.',ans+'°',a+'°',(180+a)+'°','Angles on a straight line add to 180°: 180° − '+a+'° = '+ans+'°.');}
    else if(i%3===1){const a=20+k*5,ans=360-a;add('An angle around a point is '+a+'°. What is the remaining angle?',ans+'°',(180-a)+'°',a+'°','Angles around a point add to 360°: 360° − '+a+'° = '+ans+'°.');}
-   else {const a=30+k*6,ans=a<90?'Acute':a===90?'Right':a<180?'Obtuse':'Straight';add('An angle of '+a+'° is which type?',ans,'Acute','Right',a+'° is '+ans.toLowerCase()+'.');}
+   else {const a=25+(k%20)*7,ans=a<90?'Acute':a===90?'Right':a<180?'Obtuse':'Straight';add('An angle of '+a+'° is which type?',ans,'Acute','Right',a+'° is '+ans.toLowerCase()+'.');}
   } else if(/direction/.test(t)){
-   const dirs=[['North','South'],['North-East','South-West'],['East','West'],['South-East','North-West'],['South','North'],['South-West','North-East'],['West','East'],['North-West','South-East']];
-   const pair=dirs[i%dirs.length];add('What is the opposite direction to '+pair[0]+'?',pair[1],pair[0],dirs[(i+2)%8][0],pair[1]+' is opposite '+pair[0]+'.');
+   const dirs=['North','North-East','East','South-East','South','South-West','West','North-West'];
+   const face=dirs[(baseK-1)%8],idx=dirs.indexOf(face);
+   if(tier===0){const ans=dirs[(idx+4)%8];add('What is the opposite direction to '+face+'?',ans,dirs[(idx+2)%8],dirs[(idx+6)%8],ans+' is opposite '+face+'.');}
+   else if(tier===1){const ans=dirs[(idx+2)%8];add('You are facing '+face+'. Which direction will you face after a 90° clockwise turn?',ans,dirs[(idx+1)%8],dirs[(idx+4)%8],'A 90° clockwise turn moves two compass points clockwise from '+face+' to '+ans+'.');}
+   else {const ans=dirs[(idx+6)%8];add('You are facing '+face+'. Which direction will you face after a 90° anticlockwise turn?',ans,dirs[(idx+4)%8],dirs[(idx+2)%8],'A 90° anticlockwise turn moves two compass points anticlockwise from '+face+' to '+ans+'.');}
   } else if(/fraction/.test(t)){
-   const d=[4,5,6,8,10,12,15,20,7,9][i%10],a=1+(i*2)%(d-2),b=1+(i*3)%(d-a);
+   const d=[4,5,6,8,10,12,15,20,7,9][(baseK-1+tier*3)%10],a=1+(k*2)%(d-2),b=1+(k*3)%(d-a);
    if(i%3===0){const sum=a+b;add('Calculate '+a+'/'+d+' + '+b+'/'+d+'.',sum+'/'+d,(sum+1)+'/'+d,(sum-1)+'/'+d,'Same denominator: add numerators '+a+' + '+b+' = '+sum+'.');}
    else if(i%3===1){const x=Math.max(a,b),y=Math.min(a,b);add('Calculate '+x+'/'+d+' − '+y+'/'+d+'.',(x-y)+'/'+d,(x+y)+'/'+d,(x-y+1)+'/'+d,'Same denominator: subtract numerators '+x+' − '+y+' = '+(x-y)+'.');}
    else {const m=2+(i%4),num=1+(i%3);add('Which fraction is equivalent to '+num+'/'+(num+2)+'?',(num*m)+'/'+((num+2)*m),num+'/'+((num+2)*m),(num*m)+'/'+(num+2),'Multiply numerator and denominator by '+m+'.');}
@@ -190,16 +193,20 @@ buildLessonPractice = function(lesson, subjectId) {
    add('Calculate '+a.toFixed(2)+' + '+b.toFixed(2)+'.',ans.toFixed(2),(ans+0.1).toFixed(2),(ans-0.1).toFixed(2),a.toFixed(2)+' + '+b.toFixed(2)+' = '+ans.toFixed(2)+'.');
   } else if(/types of numbers|number pattern/.test(t)){
    if(i%3===0){const x=2*k+3;add('Is '+x+' odd or even?','Odd','Even','Neither','A number ending in 1, 3, 5, 7 or 9 is odd.');}
-   else if(i%3===1){const p=[2,3,5,7,11,13,17,19,23,29][k-1];add('Which number is the next prime number in this list: '+[2,3,5,7,11].slice(0,Math.min(5,k)).join(', ')+'?',p,'21','25',p+' has exactly two factors, 1 and itself.');}
+   else if(i%3===1){const p=[3,5,7,11,13,17,19,23,29,31][(baseK-1+tier*3)%10];add('Which of these numbers is prime?',p,p+1,p+3,p+' has exactly two factors: 1 and itself.');}
    else {const start=2+k,diff=2+scale,ans=start+4*diff;add('Continue the pattern '+start+', '+(start+diff)+', '+(start+2*diff)+', ... What is the 5th term?',ans,ans+diff,ans-diff,'Add '+diff+' each time; the fifth term is '+ans+'.');}
   } else if(/length/.test(t)){
    const v=k+2; if(i%2===0)add('Convert '+v+' metres into centimetres.',v*100+' cm',v*10+' cm',v*1000+' cm',v+' × 100 = '+v*100+' cm.');else add('Convert '+v+' kilometres into metres.',v*1000+' m',v*100+' m',v*10+' m',v+' × 1,000 = '+v*1000+' m.');
   } else if(/liquid/.test(t)){
    const v=k+1;add('Convert '+v+' litres into millilitres.',v*1000+' mL',v*100+' mL',v*10+' mL',v+' × 1,000 = '+v*1000+' mL.');
   } else if(/mass/.test(t)){
-   const v=k+1;add('Convert '+v+'.'+(i%9+1)+' kg into grams.',(v*1000+i%9+1*100)+' g',(v*100+i%9+1*10)+' g',(v*1000+i%9+1)+' g','1 kg = 1,000 g; multiply the kilogram amount by 1,000.');
+   const whole=k+1,decimal=(baseK%9+1)/10,v=whole+decimal,grams=Math.round(v*1000);add('Convert '+v.toFixed(1)+' kg into grams.',grams+' g',(grams+100)+' g',(grams-100)+' g',v.toFixed(1)+' × 1,000 = '+grams+' g.');
+  } else if(/symmetry/.test(t)){
+   const shapes=[['square',4],['rectangle',2],['equilateral triangle',3],['regular pentagon',5],['regular hexagon',6]],it=shapes[(baseK-1+tier*2)%shapes.length];add('How many lines of symmetry does a '+it[0]+' have?',it[1],it[1]+1,it[1]-1,'A '+it[0]+' has '+it[1]+' line(s) of symmetry.');
+  } else if(/indices/.test(t)){
+   const b=2+(k%5),power=2+(tier+(baseK%3)),v=Math.pow(b,power);add('Evaluate '+b+'^'+power+'.',v,v+b,v-b,b+' multiplied by itself '+power+' times equals '+v+'.');
   } else if(/solid/.test(t)){
-   const types=[['cube','6 faces'],['cuboid','8 vertices'],['triangular prism','5 faces'],['square-based pyramid','5 faces']][i%4];
+   const types=[['cube','6 faces'],['cuboid','8 vertices'],['triangular prism','5 faces'],['square-based pyramid','5 faces']][k%4];
    add('Which property is correct for a '+types[0]+'?',types[1],'12 faces','3 vertices','A '+types[0]+' has '+types[1]+'.');
   } else if(/algebraic symbol/.test(t)){
    const x=k+2,c=scale+3;add('If x = '+x+', find x + '+c+'.',x+c,x+c+1,x+c-1,'Substitute x = '+x+': '+x+' + '+c+' = '+(x+c)+'.');
@@ -225,10 +232,10 @@ buildLessonPractice = function(lesson, subjectId) {
   } else if(/scale diagram/.test(t)){
    const scaleValue=k+2,dist=scale+3;add('Scale: 1 cm represents '+scaleValue+' km. What does '+dist+' cm represent?',scaleValue*dist+' km',(scaleValue+dist)+' km',(scaleValue*dist+scaleValue)+' km',dist+' × '+scaleValue+' = '+scaleValue*dist+' km.');
   } else if(/tessellation/.test(t)){
-   const shape=[['equilateral triangle','3'],['square','4'],['regular hexagon','6']][i%3];add('How many '+shape[0]+'s meet around a point in a regular tessellation?',shape[1],String(Number(shape[1])+1),String(Number(shape[1])-1),'Their angles fit exactly around a point to total 360°.');
+   const shape=[['equilateral triangle','6'],['square','4'],['regular hexagon','3']][k%3];add('How many '+shape[0]+'s meet around a point in a regular tessellation?',shape[1],String(Number(shape[1])+1),String(Number(shape[1])-1),'Their angles fit exactly around a point to total 360°.');
   } else if(/likelihood/.test(t)){
    const items=[['a fair coin lands on heads','Even chance','Impossible','Certain'],['rolling a 7 on a standard die','Impossible','Certain','Likely'],['the sun rises tomorrow','Certain','Impossible','Even chance']];
-   const v=items[i%3];add('Describe the likelihood that '+v[0]+'.',v[1],v[2],v[3],'The correct likelihood is '+v[1].toLowerCase()+'.');
+   const v=items[k%3];add('Describe the likelihood that '+v[0]+'.',v[1],v[2],v[3],'The correct likelihood is '+v[1].toLowerCase()+'.');
   } else if(/parallel/.test(t)){
    const a=45+k*3;add('One corresponding angle is '+a+'°. Find the other corresponding angle.',a+'°',(180-a)+'°','180°','Corresponding angles between parallel lines are equal.');
   } else {
