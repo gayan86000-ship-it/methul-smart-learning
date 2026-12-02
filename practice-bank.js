@@ -247,3 +247,44 @@ buildLessonPractice = function(lesson, subjectId) {
  }
  return out;
 };
+
+
+/* Grade 6: build a larger lesson-specific cloze bank from the lesson's own content. */
+const _buildLessonPracticeBeforeGrade6Expansion = buildLessonPractice;
+function buildGradeSixKnowledgePractice(lesson) {
+ const source=[lesson.body||'',lesson.desc||''].join('\n');
+ const facts=source.split(/(?<=[.!?।])\s+|\n+/).map(x=>x.trim()).filter(x=>x.length>=18);
+ const stop=new Set(['this','that','with','from','have','which','their','there','these','those','about','into','when','where','what','your','they','them','then','than','also','such','will','would','should','could','because','after','before','over','under','between','while','being','were','been','some','many','more','most','only','each','every','and','the','for','are','was','has','had','not','but','you','our','can','all','one','two','අතර','සහ','සඳහා','යනු','ලෙස','විට','එම','මෙම','ඇත','වේ','වූ','වෙනි','කළ','කරන','කිරීම','වන්නේ','වන්නේය']);
+ const tokens=facts.map(f=>f.match(/[A-Za-z][A-Za-z'-]{3,}|[\u0D80-\u0DFF]{4,}/g)||[]);
+ const candidates=[];
+ facts.forEach((fact,fi)=>tokens[fi].forEach((word,wi)=>{
+  if(!stop.has(word.toLowerCase())&&word.length>=4)candidates.push({fact,word,fi,wi});
+ }));
+ const out=[],seen=new Set();
+ if(candidates.length>=3){
+  for(let i=0;i<40;i++){
+   const c=candidates[i%candidates.length], q='හිස්තැනට ගැළපෙන නිවැරදි වචනය තෝරන්න / Complete the sentence: '+c.fact.replace(c.word,'_____');
+   if(seen.has(q))continue;seen.add(q);
+   const distractors=[];
+   for(let step=1;step<candidates.length&&distractors.length<2;step++){
+    const w=candidates[(i+step*3)%candidates.length].word;
+    if(w.toLowerCase()!==c.word.toLowerCase()&&!distractors.some(x=>x.toLowerCase()===w.toLowerCase()))distractors.push(w);
+   }
+   if(distractors.length<2)continue;
+   const raw=[c.word,distractors[0],distractors[1]],shift=i%3,answers=raw.slice(shift).concat(raw.slice(0,shift));
+   out.push({q,a:answers,correct:answers.indexOf(c.word),explain:'පාඩමේ අන්තර්ගත වාක්‍යය අනුව නිවැරදි වචනය “'+c.word+'” යි.',difficulty:i<14?'Easy':i<28?'Medium':'Challenge',_subject:lesson._subject||'other'});
+  }
+ }
+ if(out.length<20){
+  const base=_buildLessonPracticeBeforeGrade6Expansion(lesson,lesson._subject||'');
+  base.forEach((q,i)=>{if(out.length<30)out.push({...q,difficulty:i<10?'Easy':i<20?'Medium':'Challenge'});});
+ }
+ return out.length?out:_buildLessonPracticeBeforeGrade6Expansion(lesson,lesson._subject||'');
+}
+buildLessonPractice = function(lesson, subjectId) {
+ if(typeof grade!=='undefined' && grade===6 && subjectId!=='math') {
+  const expanded=buildGradeSixKnowledgePractice({...lesson,_subject:subjectId});
+  if(expanded.length>=20)return expanded;
+ }
+ return _buildLessonPracticeBeforeGrade6Expansion(lesson,subjectId);
+};
