@@ -49,6 +49,34 @@ function buildLessonPractice(lesson, subjectId) {
       else {const d=rand(2,12),q=rand(5,30);ans=q;add('Calculate '+(d*q)+' ÷ '+d+'.',ans,ans+d,ans-1,(d*q)+' ÷ '+d+' = '+ans+'.');}
     } else if(/time/.test(title)){
       const h=rand(1,8),m=rand(1,5)*10;ans=h*60+m;add('Convert '+h+' hour(s) and '+m+' minutes into minutes.',ans+' minutes',(h*60-m)+' minutes',(h+m)+' minutes',h+' × 60 + '+m+' = '+ans+' minutes.');
+    } else if(/circle|radius|diameter/.test(title)){
+      const r=rand(2,15),d=2*r; if(i%2===0)add('A circle has radius '+r+' cm. Find its diameter.',d+' cm',r+' cm',(d+2)+' cm','Diameter = 2 × radius = 2 × '+r+' = '+d+' cm.');else add('A circle has diameter '+d+' cm. Find its radius.',r+' cm',d+' cm',(r+2)+' cm','Radius = diameter ÷ 2 = '+d+' ÷ 2 = '+r+' cm.');
+    } else if(/place value/.test(title)){
+      const n=rand(2,9)*10000+rand(1,9)*1000+rand(1,9)*100+rand(1,9)*10+rand(1,9),digit=Math.floor(n/1000)%10;add('What is the value of the thousands digit in '+n.toLocaleString('en-US')+'?',(digit*1000).toLocaleString('en-US'),String(digit*100),String(digit*10000),(digit+' is in the thousands place, so its value is '+(digit*1000)+'.'));
+    } else if(/round|estimation/.test(title)){
+      const n=rand(121,989),ans=Math.round(n/10)*10;add('Round '+n+' to the nearest ten.',ans,ans+10,ans-10,'The ones digit is '+(n%10)+'. '+(n%10>=5?'Round up':'Round down')+' to '+ans+'.');
+    } else if(/length|mass|liquid|capacity/.test(title)){
+      const v=rand(2,25);if(/mass/.test(title))add('Convert '+v+' kg into grams.',(v*1000)+' g',(v*100)+' g',(v*10)+' g','1 kg = 1,000 g, so '+v+' × 1,000 = '+(v*1000)+' g.');else if(/liquid|capacity/.test(title))add('Convert '+v+' litres into millilitres.',(v*1000)+' mL',(v*100)+' mL',(v*10)+' mL','1 litre = 1,000 mL, so '+v+' × 1,000 = '+(v*1000)+' mL.');else add('Convert '+v+' metres into centimetres.',(v*100)+' cm',(v*10)+' cm',(v*1000)+' cm','1 metre = 100 cm, so '+v+' × 100 = '+(v*100)+' cm.');
+    } else if(/volume/.test(title)){
+      const x=rand(2,8),y=rand(2,7),z=rand(2,6),v=x*y*z;add('Find the volume of a cuboid '+x+' cm × '+y+' cm × '+z+' cm.',v+' cm³',(x+y+z)+' cm³',(x*y+z)+' cm³','Volume = length × width × height = '+x+' × '+y+' × '+z+' = '+v+' cm³.');
+    } else if(/indices|powers/.test(title)){
+      const b=rand(2,5),p=2+(i%3),v=Math.pow(b,p);add('Evaluate '+b+'^'+p+'.',v, v+b,v-b,b+' multiplied by itself '+p+' times equals '+v+'.');
+    } else if(/directed number|negative/.test(title)){
+      const x=rand(2,15),y=rand(1,10),v=x-y;add('Calculate −'+x+' + '+(x+y)+'.',y,y+1,y-1,'Start at −'+x+' and move '+(x+y)+' steps right: the answer is '+y+'.');
+    } else if(/cartesian|coordinate/.test(title)){
+      const x=rand(1,9),y=rand(1,9);add('For the point ('+x+', '+y+'), what is the y-coordinate?',y,x,x+y,'The second number in an ordered pair (x, y) is the y-coordinate: '+y+'.');
+    } else if(/data representation|data interpretation/.test(title)){
+      const x=rand(3,12),y=rand(2,8),v=x*y;add('A chart symbol represents '+x+' pupils. What do '+y+' symbols represent?',v,v+x,v-x,y+' × '+x+' = '+v+' pupils.');
+    } else if(/solids|rectilinear|polygon/.test(title)){
+      const items=[['triangle',3],['quadrilateral',4],['pentagon',5],['hexagon',6],['octagon',8]],it=items[i%items.length];add('How many sides does a '+it[0]+' have?',it[1],it[1]+1,it[1]-1,'A '+it[0]+' has '+it[1]+' sides.');
+    } else if(/likelihood|probability/.test(title)){
+      const prompts=[['A fair coin is tossed. What is the chance of heads?','Even chance','Impossible','Certain','A fair coin has two equally likely outcomes.'],['The Sun will rise tomorrow. This is:','Certain','Impossible','Unlikely','This is considered a certain event in everyday probability.'],['Rolling a 7 on a standard six-sided die is:','Impossible','Certain','Even chance','A standard die has numbers 1 to 6, so 7 cannot occur.']];const it=prompts[i%prompts.length];add(it[0],it[1],it[2],it[3],it[4]);
+    } else if(/parallel straight/.test(title)){
+      add('Which pair of straight lines never meet, even when extended?','Parallel lines','Intersecting lines','Perpendicular lines','Parallel lines remain the same distance apart and do not meet.');
+    } else if(/tessellation/.test(title)){
+      const it=[['square','fits without gaps'],['equilateral triangle','fits without gaps'],['regular hexagon','fits without gaps']][i%3];add('Which shape can cover a flat surface without gaps or overlaps?','A '+it[0],'A circle','A regular pentagon','Regular '+it[0]+'s can fit together to cover a plane.');
+    } else if(/scale diagram/.test(title)){
+      const scale=rand(2,8),cm=rand(2,9),v=scale*cm;add('On a map, 1 cm represents '+scale+' km. What distance does '+cm+' cm represent?',v+' km',(v+scale)+' km',(v-scale)+' km',cm+' × '+scale+' = '+v+' km.');
     } else {
       /* For topics without a safe topic-specific generator, cycle the lesson's own verified check question. */
       questions.push({...lesson,q:(i%2?'Try again: ':'Practice: ')+lesson.q});
