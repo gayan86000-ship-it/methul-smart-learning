@@ -142,7 +142,7 @@ buildLessonPractice = function(lesson, subjectId) {
    if(i%2===0)add('A circle has radius '+r+' cm. Find its diameter.',d+' cm',r+' cm',(d+2)+' cm','Diameter = 2 × radius = 2 × '+r+' = '+d+' cm.');
    else add('A circle has diameter '+d+' cm. Find its radius.',r+' cm',d+' cm',(r+2)+' cm','Radius = diameter ÷ 2 = '+d+' ÷ 2 = '+r+' cm.');
   } else if(/place value/.test(t)){
-   const num=(k+1)*100000+(k+2)*10000+(k+3)*1000+(k+4)*100+(k+5)*10+k;
+   const num=((k%9)+1)*100000+(((k+1)%9)+1)*10000+(((k+2)%9)+1)*1000+(((k+3)%9)+1)*100+(((k+4)%9)+1)*10+((k%9)+1);
    const places=[100000,10000,1000,100,10],p=places[i%5],digit=Math.floor(num/p)%10,val=digit*p;
    add('In '+num.toLocaleString('en-US')+', what is the value of the digit in the '+({100000:'hundred-thousands',10000:'ten-thousands',1000:'thousands',100:'hundreds',10:'tens'}[p])+' place?',val.toLocaleString('en-US'),(val+p).toLocaleString('en-US'),String(digit),digit+' × '+p.toLocaleString('en-US')+' = '+val.toLocaleString('en-US')+'.');
   } else if(/operation|whole number/.test(t)){
@@ -164,7 +164,7 @@ buildLessonPractice = function(lesson, subjectId) {
    add('Round '+x.toLocaleString('en-US')+' to the nearest '+unit+'.',ans.toLocaleString('en-US'),(ans+unit).toLocaleString('en-US'),(ans+2*unit).toLocaleString('en-US'),'Rounding '+x+' to the nearest '+unit+' gives '+ans+'.');
   } else if(/angle/.test(t)){
    if(i%3===0){const a=35+(k*4)%120,ans=180-a;add('One angle on a straight line is '+a+'°. Find the adjacent angle.',ans+'°',a+'°',(180+a)+'°','Angles on a straight line add to 180°: 180° − '+a+'° = '+ans+'°.');}
-   else if(i%3===1){const a=20+k*5,ans=360-a;add('An angle around a point is '+a+'°. What is the remaining angle?',ans+'°',(180-a)+'°',a+'°','Angles around a point add to 360°: 360° − '+a+'° = '+ans+'°.');}
+   else if(i%3===1){const a=20+k*5,ans=360-a;add('An angle around a point is '+a+'°. What is the remaining angle?',ans+'°',(ans-10)+'°',(ans+10)+'°','Angles around a point add to 360°: 360° − '+a+'° = '+ans+'°.');}
    else {const a=25+(k%20)*7,ans=a<90?'Acute':'Obtuse',wrong1=ans==='Acute'?'Obtuse':'Acute';add('An angle of '+a+'° is which type?',ans,wrong1,'Right',a+'° is '+ans.toLowerCase()+'.');}
   } else if(/direction/.test(t)){
    const dirs=['North','North-East','East','South-East','South','South-West','West','North-West'];
@@ -208,8 +208,8 @@ buildLessonPractice = function(lesson, subjectId) {
    const b=2+baseK,power=2+tier,v=Math.pow(b,power);add('Evaluate '+b+'^'+power+'.',v,v+b,v-b,b+' multiplied by itself '+power+' times equals '+v+'.');
   } else if(/solid/.test(t)){
    const types=[['cube',6,12,8],['cuboid',6,12,8],['triangular prism',5,9,6],['pentagonal prism',7,15,10],['square-based pyramid',5,8,5],['triangular pyramid',4,6,4],['hexagonal prism',8,18,12],['octagonal prism',10,24,16],['cylinder',2,2,0],['cone',1,1,1]];
-   const it=types[baseK-1],prop=tier===0?'faces':tier===1?'edges':'vertices',val=it[tier+1];
-   add('How many '+prop+' does a '+it[0]+' have?',val,String(val+1),String(Math.max(0,val-1)),'A '+it[0]+' has '+val+' '+prop+'.');
+   const it=types[baseK-1],prop=tier===0?'faces':tier===1?'edges':'vertices',val=it[tier+1],wrongA=val+1,wrongB=val===0?2:val-1;
+   add('How many '+prop+' does a '+it[0]+' have?',val,String(wrongA),String(wrongB),'A '+it[0]+' has '+val+' '+prop+'.');
   } else if(/algebraic symbol/.test(t)){
    const x=k+2,c=scale+3;add('If x = '+x+', find x + '+c+'.',x+c,x+c+1,x+c-1,'Substitute x = '+x+': '+x+' + '+c+' = '+(x+c)+'.');
   } else if(/algebraic expression|equation|formula/.test(t)){
@@ -226,7 +226,7 @@ buildLessonPractice = function(lesson, subjectId) {
   } else if(/volume/.test(t)){
    const a=k+2,b=scale+2,c=3+(i%4),v=a*b*c;add('Find the volume of a cuboid '+a+' × '+b+' × '+c+' cm.',v+' cm³',(a+b+c)+' cm³',(a*b+c)+' cm³','Volume = '+a+' × '+b+' × '+c+' = '+v+' cm³.');
   } else if(/cartesian/.test(t)){
-   const x=k+1,y=scale+4;add('What is the y-coordinate of point ('+x+', '+y+')?',y,x,x+y,'In (x, y), the second number is the y-coordinate.');
+   const x=k+1,y=40+scale;add('What is the y-coordinate of point ('+x+', '+y+')?',y,x,x+y,'In (x, y), the second number is the y-coordinate.');
   } else if(/data collection|data representation|data interpretation/.test(t)){
    const a=k+2,b=a+2,c=a+4,sum=a+b+c;
    if(i%2===0)add('Three groups have '+a+', '+b+' and '+c+' pupils. Find the total.',sum,sum+2,sum-2,a+' + '+b+' + '+c+' = '+sum+'.');
