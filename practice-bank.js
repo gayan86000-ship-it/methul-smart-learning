@@ -169,13 +169,12 @@ buildLessonPractice = function(lesson, subjectId) {
    const dirs=['North','North-East','East','South-East','South','South-West','West','North-West'];
    const face=dirs[(k-1)%8],idx=dirs.indexOf(face);
    if(tier===0){const ans=dirs[(idx+4)%8];add('What is the opposite direction to '+face+'?',ans,dirs[(idx+2)%8],dirs[(idx+6)%8],ans+' is opposite '+face+'.');}
-   else if(tier===1){const ans=dirs[(idx+2)%8];add('You are facing '+face+'. Which direction will you face after a 90° clockwise turn?',ans,dirs[(idx+1)%8],dirs[(idx+4)%8],'A 90° clockwise turn moves two compass points clockwise from '+face+' to '+ans+'.');}
-   else {const ans=dirs[(idx+6)%8];add('You are facing '+face+'. Which direction will you face after a 90° anticlockwise turn?',ans,dirs[(idx+4)%8],dirs[(idx+2)%8],'A 90° anticlockwise turn moves two compass points anticlockwise from '+face+' to '+ans+'.');}
+   else {const degrees=45*k,steps=(k%8),ans=dirs[(idx+steps)%8];add('You are facing '+face+'. Which direction will you face after turning '+degrees+'° clockwise?',ans,dirs[(idx+steps+1)%8],dirs[(idx+steps+2)%8],degrees+'° equals '+steps+' compass step(s) of 45° clockwise, ending at '+ans+'.');}
   } else if(/fraction/.test(t)){
    const d=[4,5,6,8,10,12,15,20,7,9][(baseK-1+tier*3)%10],a=1+(baseK*2+tier*3)%(d-2),b=1+(baseK*3+tier*5)%(d-a);
    if(i%3===0){const sum=a+b;add('Calculate '+a+'/'+d+' + '+b+'/'+d+'.',sum+'/'+d,(sum+1)+'/'+d,(sum-1)+'/'+d,'Same denominator: add numerators '+a+' + '+b+' = '+sum+'.');}
    else if(i%3===1){const x=Math.max(a,b),y=Math.min(a,b);add('Calculate '+x+'/'+d+' − '+y+'/'+d+'.',(x-y)+'/'+d,(x+y)+'/'+d,(x-y+1)+'/'+d,'Same denominator: subtract numerators '+x+' − '+y+' = '+(x-y)+'.');}
-   else {const m=2+(i%4),num=1+(i%3);add('Which fraction is equivalent to '+num+'/'+(num+2)+'?',(num*m)+'/'+((num+2)*m),num+'/'+((num+2)*m),(num*m)+'/'+(num+2),'Multiply numerator and denominator by '+m+'.');}
+   else {const m=2+(i%4),num=1+(i%3);add('Which fraction is equivalent to '+num+'/'+(num+2)+' when both terms are multiplied by '+m+'?',(num*m)+'/'+((num+2)*m),num+'/'+((num+2)*m),(num*m)+'/'+(num+2),'Multiply numerator and denominator by '+m+'.');}
   } else if(/selection|set/.test(t)){
    const a=2+k,b=3+scale;
    if(i%2===0)add('There are '+a+' shirts and '+b+' pairs of trousers. How many outfits can be made?',a*b,a+b,a*b+1,'Multiply the choices: '+a+' × '+b+' = '+(a*b)+'.');
@@ -193,7 +192,7 @@ buildLessonPractice = function(lesson, subjectId) {
    add('Calculate '+a.toFixed(2)+' + '+b.toFixed(2)+'.',ans.toFixed(2),(ans+0.1).toFixed(2),(ans-0.1).toFixed(2),a.toFixed(2)+' + '+b.toFixed(2)+' = '+ans.toFixed(2)+'.');
   } else if(/types of numbers|number pattern/.test(t)){
    if(i%3===0){const x=2*k+3;add('Is '+x+' odd or even?','Odd','Even','Neither','A number ending in 1, 3, 5, 7 or 9 is odd.');}
-   else if(i%3===1){const primes=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127],p=primes[i];add('Which of these numbers is prime?',p,p+1,p+3,p+' has exactly two factors: 1 and itself.');}
+   else if(i%3===1){const primes=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127],p=primes[i];add('Which of these numbers is prime: '+p+', '+(p+1)+' or '+(p+3)+'?',p,p+1,p+3,p+' has exactly two factors: 1 and itself.');}
    else {const start=2+k,diff=2+scale,ans=start+4*diff;add('Continue the pattern '+start+', '+(start+diff)+', '+(start+2*diff)+', ... What is the 5th term?',ans,ans+diff,ans-diff,'Add '+diff+' each time; the fifth term is '+ans+'.');}
   } else if(/length/.test(t)){
    const v=k+2; if(i%2===0)add('Convert '+v+' metres into centimetres.',v*100+' cm',v*10+' cm',v*1000+' cm',v+' × 100 = '+v*100+' cm.');else add('Convert '+v+' kilometres into metres.',v*1000+' m',v*100+' m',v*10+' m',v+' × 1,000 = '+v*1000+' m.');
