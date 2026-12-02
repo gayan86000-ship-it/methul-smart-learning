@@ -593,12 +593,42 @@ const scholarshipPaper2=[
 {q:'එක් පෙට්ටියක පැන්සල් 12 බැගින් පෙට්ටි 8ක පැන්සල් ගණන කීයද?',a:['86','92','96','108'],correct:2,explain:'12 × 8 = 96.'},
 {q:'ලීටර් 2යි මිලිලීටර් 250ක් යනු මිලිලීටර් කීයක්ද?',a:['225','1,250','2,025','2,250'],correct:3,explain:'2 L = 2,000 mL. 2,000 + 250 = 2,250 mL.'},
 {q:'පැත්තක දිග 6 cm වූ සමචතුරස්‍රයක වර්ගඵලය කීයද?',a:['12 cm²','24 cm²','36 cm²','48 cm²'],correct:2,explain:'වර්ගඵලය = පැත්ත × පැත්ත = 6 × 6 = 36 cm².'}].map(q=>({...q,_subject:'scholarship'}));
+
+/* Expanded Grade 5 scholarship question bank: fresh syllabus-style questions. */
+const scholarshipExtraBankVersion = '2026-12-02-v1';
+function buildScholarshipExtraBank(seedOffset, count) {
+ const bank=[];
+ const add=(q,correct,wrong1,wrong2,explain)=>{
+  const answer=String(correct), opts=[answer,String(wrong1),String(wrong2)];
+  const shift=(bank.length+seedOffset)%3, choices=opts.slice(shift).concat(opts.slice(0,shift));
+  bank.push({q,a:choices,correct:choices.indexOf(answer),explain,_subject:'scholarship'});
+ };
+ for(let i=0;i<count;i++){
+  const n=i+1+seedOffset, a=13+(n*7)%87, b=6+(n*5)%39, mode=i%10;
+  if(mode===0){const v=a+b;add(a+' + '+b+' හි අගය කීයද?',v,v+10,v-10,a+' + '+b+' = '+v+'.');}
+  else if(mode===1){const x=a+b,v=x-a;add(x+' − '+a+' හි අගය කීයද?',v,v+5,v-5,x+' − '+a+' = '+v+'.');}
+  else if(mode===2){const x=2+(n%9),y=3+(n%8),v=x*y;add(x+' × '+y+' හි අගය කීයද?',v,v+x,v-y,x+' × '+y+' = '+v+'.');}
+  else if(mode===3){const x=3+(n%9),y=4+(n%7),v=x;add((x*y)+' ÷ '+y+' හි අගය කීයද?',v,v+1,v-1,(x*y)+' ÷ '+y+' = '+v+'.');}
+  else if(mode===4){const start=2+(n%15),step=2+(n%7),v=start+4*step;add('අනුපිළිවෙළ සම්පූර්ණ කරන්න: '+start+', '+(start+step)+', '+(start+2*step)+', '+(start+3*step)+', ...',v,v+step,v-step,'සෑම වාරයකම '+step+' බැගින් වැඩි වේ.');}
+  else if(mode===5){const m=2+(n%8),v=m*100;add(m+' මීටර් යනු සෙන්ටිමීටර් කීයක්ද?',v+' cm',(m*10)+' cm',(m*1000)+' cm','මීටර් 1 = සෙන්ටිමීටර් 100.');}
+  else if(mode===6){const h=1+(n%5),mins=10*(1+(n%5)),v=h*60+mins;add(h+' පැය හා මිනිත්තු '+mins+' එකතුව මිනිත්තු කීයද?',v+' මිනිත්තු',(v+10)+' මිනිත්තු',(v-10)+' මිනිත්තු',h+' × 60 + '+mins+' = '+v+'.');}
+  else if(mode===7){const x=3+(n%8),v=x*x;add('පැත්තක දිග '+x+' cm වූ සමචතුරස්‍රයක වර්ගඵලය කීයද?',v+' cm²',(4*x)+' cm²',(2*x)+' cm²','වර්ගඵලය = පැත්ත × පැත්ත = '+x+' × '+x+' = '+v+'.');}
+  else if(mode===8){const x=2+(n%8),y=3+(n%6),v=x+y;add('කූඩයක රතු බෝල '+x+'ක් සහ නිල් බෝල '+y+'ක් ඇත. මුළු බෝල ගණන කීයද?',v,v+1,v-1,x+' + '+y+' = '+v+'.');}
+  else {const days=['සඳුදා','අඟහරුවාදා','බදාදා','බ්‍රහස්පතින්දා','සිකුරාදා','සෙනසුරාදා','ඉරිදා'],d=n%7,after=(d+3)%7;add('අද '+days[d]+' නම් දින 3කට පසු කුමන දිනයද?',days[after],days[(after+1)%7],days[(after+6)%7],'දින 3ක් ඉදිරියට ගණන් කළ විට '+days[after]+' වේ.');}
+ }
+ return bank;
+}
+const scholarshipExtraPaper1=buildScholarshipExtraBank(0,60);
+const scholarshipExtraPaper2=buildScholarshipExtraBank(60,60);
+scholarshipPaper1.push(...scholarshipExtraPaper1);
+scholarshipPaper2.push(...scholarshipExtraPaper2);
+
 function scholarshipQuestions(mode){
  const p1=scholarshipPaper1,p2=scholarshipPaper2;
- if(mode==='paper1')return p1;
- if(mode==='paper2')return p2;
+ if(mode==='paper1')return shuffled(p1).slice(0,25);
+ if(mode==='paper2')return shuffled(p2).slice(0,25);
  if(mode==='daily')return shuffled([...p1,...p2]).slice(0,10);
- return shuffled([...p1,...p2]);
+ return shuffled([...p1,...p2]).slice(0,40);
 }
 
 
