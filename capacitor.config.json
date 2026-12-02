@@ -1,0 +1,6 @@
+{
+  "appId": "lk.methul.smartlearning",
+  "appName": "Methul Smart Learning",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
