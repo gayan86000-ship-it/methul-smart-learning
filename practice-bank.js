@@ -167,9 +167,8 @@ buildLessonPractice = function(lesson, subjectId) {
    else {const a=25+(k%20)*7,ans=a<90?'Acute':a===90?'Right':a<180?'Obtuse':'Straight';add('An angle of '+a+'° is which type?',ans,'Acute','Right',a+'° is '+ans.toLowerCase()+'.');}
   } else if(/direction/.test(t)){
    const dirs=['North','North-East','East','South-East','South','South-West','West','North-West'];
-   const face=dirs[(baseK-1)%8],idx=dirs.indexOf(face);
-   if(tier===0){const ans=dirs[(idx+4)%8];add('What is the opposite direction to '+face+'?',ans,dirs[(idx+2)%8],dirs[(idx+6)%8],ans+' is opposite '+face+'.');}
-   else {const degrees=45*k,steps=(k%8),ans=dirs[(idx+steps)%8];add('You are facing '+face+'. Which direction will you face after turning '+degrees+'° clockwise?',ans,dirs[(idx+steps+1)%8],dirs[(idx+steps+2)%8],degrees+'° equals '+steps+' compass step(s) of 45° clockwise, ending at '+ans+'.');}
+   const face=dirs[(baseK-1)%8],idx=dirs.indexOf(face),degrees=45*k,steps=k%8,ans=dirs[(idx+steps)%8];
+   add('You are facing '+face+'. Which direction will you face after turning '+degrees+'° clockwise?',ans,dirs[(idx+steps+1)%8],dirs[(idx+steps+2)%8],degrees+'° equals '+steps+' compass step(s) of 45° clockwise, ending at '+ans+'.');
   } else if(/fraction/.test(t)){
    const d=[4,5,6,8,10,12,15,20,7,9][(baseK-1+tier*3)%10],a=1+(baseK*2+tier*3)%(d-2),b=1+(baseK*3+tier*5)%(d-a);
    if(i%3===0){const sum=a+b;add('Calculate '+a+'/'+d+' + '+b+'/'+d+'.',sum+'/'+d,(sum+1)+'/'+d,(sum-1)+'/'+d,'Same denominator: add numerators '+a+' + '+b+' = '+sum+'.');}
