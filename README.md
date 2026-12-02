@@ -1,31 +1,38 @@
 # මෙතුල් Smart Learning
 
-A mobile-first, single-student learning app prepared for Methul. It supports Grade 6 and Grade 7 and is designed to be installed on an Android phone as a Progressive Web App (PWA).
+A mobile-first learning app for Methul, supporting Grade 6 and Grade 7.
 
-## Available in this version
-- Personal welcome screen for Methul; no multi-student accounts
-- Grade 6 and Grade 7 selection
-- Mathematics, Science and English Language lessons in English
-- Sinhala, History and ICT learning content in Sinhala
-- Grade-specific sample lessons and interactive practice questions across eight subjects (not yet a complete official syllabus)
-- Lesson completion tracking stored locally on the device
-- Direct links to official Ministry of Education e-Thaksalawa course resources
-- Daily quiz with randomized questions, subject-specific practice and a six-subject practice exam
-- Quiz score history, printable progress report, downloadable JSON backup and validated backup restore
-- PWA manifest, install prompt, app icon and offline cache
+## Subjects currently included
+- Mathematics — English
+- Science — English
+- English Language — English
+- Sinhala — Sinhala
+- History — Sinhala
+- Information Technology (IT) — English
+- Civic Education — English
 
-## Install on Android
-1. Publish this repository using GitHub Pages (Settings → Pages → Deploy from a branch → main → /(root)).
-2. Open the published HTTPS website in Google Chrome on the Android phone.
-3. Tap **App Install** when it appears. If it does not appear, use Chrome's menu → **Install app** or **Add to Home screen**.
+## Learning features
+- Grade 6 and Grade 7 subject libraries
+- Original lesson explanations, examples and practice questions
+- Multiple-choice practice after lessons
+- Daily mixed quiz and subject practice
+- Grade-specific practice exam
+- Lesson completion tracking and quiz history
+- Printable progress report and JSON backup/restore
+- AI teacher endpoint (daily free-use limit applies)
+- Links to official Ministry of Education e-Thaksalawa resources
+- Installable PWA and offline app shell
 
-## Android APK build
-A GitHub Actions workflow is configured to build a debug APK whenever the app files change on the main branch. It also supports manual runs from the repository's Actions tab. When a build succeeds, download the `methul-smart-learning-debug-apk` artifact from that workflow run. This is a debug/installable test build, not a Play Store release.
+## Open the app
+https://gayan86000-ship-it.github.io/methul-smart-learning/
 
-## Important
-This is a working learning-app foundation, not yet a complete official Sri Lankan syllabus. The lessons currently included are sample learning material and should be expanded and checked against the current Grade 6 and Grade 7 curriculum. Progress is stored locally on the device; it does not yet sync to a parent phone. The app links to official e-Thaksalawa resources rather than copying or republishing their full content. The in-app lesson library is still sample content and is not yet a complete, independently verified Grade 6/7 syllabus. A verified past-paper archive, full coverage of all subjects and units, parent PIN/report access, cross-device cloud sync, and a verified live end-to-end AI tutor test remain outstanding. The AI tutor backend is configured separately; do not treat it as verified until its live endpoint is tested. The JSON backup can be downloaded from the progress report, stored or shared manually, and restored on this device using the Restore Backup control. Restoring replaces the current local progress history.
+## Official learning resources
+Use the official e-Thaksalawa course catalogue for the current textbook/module sequence, teacher instructions and available past papers:
+https://e-thaksalawa.moe.gov.lk/lcms/course/index.php?categoryid=29
+
+## Important curriculum note
+The app's lesson library is being expanded in stages. The lessons written inside the app are original study explanations and practice activities; they are not a complete or officially certified copy of every lesson in the national syllabus yet. The full topic-by-topic coverage must be checked against the correct grade, medium and current Ministry/NIE textbook or module. Official e-Thaksalawa resources are linked rather than copied wholesale. Grade 6 curriculum changes scheduled for 2027 also need to be reflected when the new official modules are released.
+
+Progress is stored locally on the device. Use the JSON backup control before changing phones or clearing browser data. Cloud sync and a parent dashboard are not yet available. The AI teacher is configured as a separate service and should not be considered fully verified until a live end-to-end test succeeds.
 
 This project is independent of all Alawala Aluminium repositories.
-
-
-English-medium subjects include IT and Civic Education for Grades 6 and 7.
