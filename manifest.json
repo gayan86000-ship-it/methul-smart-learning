@@ -1,12 +1,12 @@
 {
-  "name": "මෙතුල් Smart Learning",
-  "short_name": "Methul Learn",
-  "description": "Grade 6 and Grade 7 learning app",
+  "name": "මෙතුල් & සෙනුල | Smart Learning",
+  "short_name": "මෙතුල් & සෙනුල",
+  "description": "දරුවන්ගේ ඉගෙනුම් අවකාශය",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f7fc",
-  "theme_color": "#173b73",
+  "background_color": "#f5f7ff",
+  "theme_color": "#243b73",
   "icons": [
     {
       "src": "icon.svg",
