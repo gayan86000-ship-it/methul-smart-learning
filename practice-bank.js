@@ -167,12 +167,12 @@ buildLessonPractice = function(lesson, subjectId) {
    else {const a=25+(k%20)*7,ans=a<90?'Acute':a===90?'Right':a<180?'Obtuse':'Straight';add('An angle of '+a+'° is which type?',ans,'Acute','Right',a+'° is '+ans.toLowerCase()+'.');}
   } else if(/direction/.test(t)){
    const dirs=['North','North-East','East','South-East','South','South-West','West','North-West'];
-   const face=dirs[(baseK-1)%8],idx=dirs.indexOf(face);
+   const face=dirs[(k-1)%8],idx=dirs.indexOf(face);
    if(tier===0){const ans=dirs[(idx+4)%8];add('What is the opposite direction to '+face+'?',ans,dirs[(idx+2)%8],dirs[(idx+6)%8],ans+' is opposite '+face+'.');}
    else if(tier===1){const ans=dirs[(idx+2)%8];add('You are facing '+face+'. Which direction will you face after a 90° clockwise turn?',ans,dirs[(idx+1)%8],dirs[(idx+4)%8],'A 90° clockwise turn moves two compass points clockwise from '+face+' to '+ans+'.');}
    else {const ans=dirs[(idx+6)%8];add('You are facing '+face+'. Which direction will you face after a 90° anticlockwise turn?',ans,dirs[(idx+4)%8],dirs[(idx+2)%8],'A 90° anticlockwise turn moves two compass points anticlockwise from '+face+' to '+ans+'.');}
   } else if(/fraction/.test(t)){
-   const d=[4,5,6,8,10,12,15,20,7,9][(baseK-1+tier*3)%10],a=1+(k*2)%(d-2),b=1+(k*3)%(d-a);
+   const d=[4,5,6,8,10,12,15,20,7,9][(baseK-1+tier*3)%10],a=1+(baseK*2+tier*3)%(d-2),b=1+(baseK*3+tier*5)%(d-a);
    if(i%3===0){const sum=a+b;add('Calculate '+a+'/'+d+' + '+b+'/'+d+'.',sum+'/'+d,(sum+1)+'/'+d,(sum-1)+'/'+d,'Same denominator: add numerators '+a+' + '+b+' = '+sum+'.');}
    else if(i%3===1){const x=Math.max(a,b),y=Math.min(a,b);add('Calculate '+x+'/'+d+' − '+y+'/'+d+'.',(x-y)+'/'+d,(x+y)+'/'+d,(x-y+1)+'/'+d,'Same denominator: subtract numerators '+x+' − '+y+' = '+(x-y)+'.');}
    else {const m=2+(i%4),num=1+(i%3);add('Which fraction is equivalent to '+num+'/'+(num+2)+'?',(num*m)+'/'+((num+2)*m),num+'/'+((num+2)*m),(num*m)+'/'+(num+2),'Multiply numerator and denominator by '+m+'.');}
@@ -185,7 +185,7 @@ buildLessonPractice = function(lesson, subjectId) {
    if(i%2===0)add('Which number is a factor of '+v+'?',a,a+1,a+2,v+' ÷ '+a+' = '+b+' exactly.');
    else add('What is the '+(k+1)+'th multiple of '+a+'?',a*(k+1),a*(k+1)+a,a*(k+1)-a,a+' × '+(k+1)+' = '+(a*(k+1))+'.');
   } else if(/rectilinear|polygon|construction/.test(t)){
-   const sides=3+(i%6),name=['triangle','quadrilateral','pentagon','hexagon','heptagon','octagon'][i%6];
+   const sides=3+k,name=sides===3?'triangle':sides===4?'quadrilateral':sides===5?'pentagon':sides===6?'hexagon':sides===7?'heptagon':sides===8?'octagon':sides+'-sided polygon';
    if(i%2===0)add('How many sides does a '+name+' have?',sides,sides+1,sides-1,'A '+name+' has '+sides+' sides.');
    else {const a=4+k,b=3+scale,per=2*(a+b);add('Find the perimeter of a rectangle '+a+' cm by '+b+' cm.',per+' cm',(a+b)+' cm',(a*b)+' cm','Perimeter = 2 × ('+a+' + '+b+') = '+per+' cm.');}
   } else if(/decimal/.test(t)){
@@ -193,7 +193,7 @@ buildLessonPractice = function(lesson, subjectId) {
    add('Calculate '+a.toFixed(2)+' + '+b.toFixed(2)+'.',ans.toFixed(2),(ans+0.1).toFixed(2),(ans-0.1).toFixed(2),a.toFixed(2)+' + '+b.toFixed(2)+' = '+ans.toFixed(2)+'.');
   } else if(/types of numbers|number pattern/.test(t)){
    if(i%3===0){const x=2*k+3;add('Is '+x+' odd or even?','Odd','Even','Neither','A number ending in 1, 3, 5, 7 or 9 is odd.');}
-   else if(i%3===1){const p=[3,5,7,11,13,17,19,23,29,31][(baseK-1+tier*3)%10];add('Which of these numbers is prime?',p,p+1,p+3,p+' has exactly two factors: 1 and itself.');}
+   else if(i%3===1){const primes=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127],p=primes[i];add('Which of these numbers is prime?',p,p+1,p+3,p+' has exactly two factors: 1 and itself.');}
    else {const start=2+k,diff=2+scale,ans=start+4*diff;add('Continue the pattern '+start+', '+(start+diff)+', '+(start+2*diff)+', ... What is the 5th term?',ans,ans+diff,ans-diff,'Add '+diff+' each time; the fifth term is '+ans+'.');}
   } else if(/length/.test(t)){
    const v=k+2; if(i%2===0)add('Convert '+v+' metres into centimetres.',v*100+' cm',v*10+' cm',v*1000+' cm',v+' × 100 = '+v*100+' cm.');else add('Convert '+v+' kilometres into metres.',v*1000+' m',v*100+' m',v*10+' m',v+' × 1,000 = '+v*1000+' m.');
@@ -202,12 +202,13 @@ buildLessonPractice = function(lesson, subjectId) {
   } else if(/mass/.test(t)){
    const whole=k+1,decimal=(baseK%9+1)/10,v=whole+decimal,grams=Math.round(v*1000);add('Convert '+v.toFixed(1)+' kg into grams.',grams+' g',(grams+100)+' g',(grams-100)+' g',v.toFixed(1)+' × 1,000 = '+grams+' g.');
   } else if(/symmetry/.test(t)){
-   const shapes=[['square',4],['rectangle',2],['equilateral triangle',3],['regular pentagon',5],['regular hexagon',6]],it=shapes[(baseK-1+tier*2)%shapes.length];add('How many lines of symmetry does a '+it[0]+' have?',it[1],it[1]+1,it[1]-1,'A '+it[0]+' has '+it[1]+' line(s) of symmetry.');
+   const sides=k+2;add('A regular polygon has '+sides+' sides. How many lines of symmetry does it have?',sides,sides+1,sides-1,'A regular polygon has one line of symmetry for each side, so it has '+sides+'.');
   } else if(/indices/.test(t)){
-   const b=2+(k%5),power=2+(tier+(baseK%3)),v=Math.pow(b,power);add('Evaluate '+b+'^'+power+'.',v,v+b,v-b,b+' multiplied by itself '+power+' times equals '+v+'.');
+   const b=2+baseK,power=2+tier,v=Math.pow(b,power);add('Evaluate '+b+'^'+power+'.',v,v+b,v-b,b+' multiplied by itself '+power+' times equals '+v+'.');
   } else if(/solid/.test(t)){
-   const types=[['cube','6 faces'],['cuboid','8 vertices'],['triangular prism','5 faces'],['square-based pyramid','5 faces']][k%4];
-   add('Which property is correct for a '+types[0]+'?',types[1],'12 faces','3 vertices','A '+types[0]+' has '+types[1]+'.');
+   const types=[['cube',6,12,8],['cuboid',6,12,8],['triangular prism',5,9,6],['pentagonal prism',7,15,10],['square-based pyramid',5,8,5],['triangular pyramid',4,6,4],['hexagonal prism',8,18,12],['octagonal prism',10,24,16],['cylinder',2,2,0],['cone',1,1,1]];
+   const it=types[baseK-1],prop=tier===0?'faces':tier===1?'edges':'vertices',val=it[tier+1];
+   add('How many '+prop+' does a '+it[0]+' have?',val,String(val+1),String(Math.max(0,val-1)),'A '+it[0]+' has '+val+' '+prop+'.');
   } else if(/algebraic symbol/.test(t)){
    const x=k+2,c=scale+3;add('If x = '+x+', find x + '+c+'.',x+c,x+c+1,x+c-1,'Substitute x = '+x+': '+x+' + '+c+' = '+(x+c)+'.');
   } else if(/algebraic expression|equation|formula/.test(t)){
@@ -232,10 +233,11 @@ buildLessonPractice = function(lesson, subjectId) {
   } else if(/scale diagram/.test(t)){
    const scaleValue=k+2,dist=scale+3;add('Scale: 1 cm represents '+scaleValue+' km. What does '+dist+' cm represent?',scaleValue*dist+' km',(scaleValue+dist)+' km',(scaleValue*dist+scaleValue)+' km',dist+' × '+scaleValue+' = '+scaleValue*dist+' km.');
   } else if(/tessellation/.test(t)){
-   const shape=[['equilateral triangle','6'],['square','4'],['regular hexagon','3']][k%3];add('How many '+shape[0]+'s meet around a point in a regular tessellation?',shape[1],String(Number(shape[1])+1),String(Number(shape[1])-1),'Their angles fit exactly around a point to total 360°.');
+   const sides=k+2,angle=180*(sides-2)/sides,tiles=360/angle,canTile=Math.abs(tiles-Math.round(tiles))<0.000001;
+   add('Can a regular '+sides+'-sided polygon tessellate by itself without gaps?',canTile?'Yes':'No',canTile?'No':'Yes','Only with circles','A regular '+sides+'-gon has interior angle '+angle.toFixed(1)+'°. It tessellates alone only when a whole number of its angles fit around 360°.');
   } else if(/likelihood/.test(t)){
-   const items=[['a fair coin lands on heads','Even chance','Impossible','Certain'],['rolling a 7 on a standard die','Impossible','Certain','Likely'],['the sun rises tomorrow','Certain','Impossible','Even chance']];
-   const v=items[k%3];add('Describe the likelihood that '+v[0]+'.',v[1],v[2],v[3],'The correct likelihood is '+v[1].toLowerCase()+'.');
+   const red=k+1,blue=12+tier*10,den=red+blue;
+   add('A bag contains '+red+' red counters and '+blue+' blue counters. What is the probability of picking a red counter?',red+'/'+den,(red+1)+'/'+den,blue+'/'+den,'Favourable outcomes ÷ total outcomes = '+red+'/'+den+'.');
   } else if(/parallel/.test(t)){
    const a=45+k*3;add('One corresponding angle is '+a+'°. Find the other corresponding angle.',a+'°',(180-a)+'°','180°','Corresponding angles between parallel lines are equal.');
   } else {
