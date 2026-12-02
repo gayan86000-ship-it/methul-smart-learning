@@ -84,3 +84,39 @@ function buildLessonPractice(lesson, subjectId) {
   }
   return questions;
 }
+
+// Every subject receives a 30-question practice set built from the lesson's checked question.
+// Difficulty is grouped into 10 easy, 10 medium and 10 challenge attempts.
+const _originalPracticeBuilder = buildLessonPractice;
+buildLessonPractice = function(lesson, subjectId) {
+  if (subjectId === 'math') {
+    return _originalPracticeBuilder(lesson, subjectId).map((q,i)=>({...q,difficulty:i<10?'Easy':i<20?'Medium':'Challenge'}));
+  }
+  const source = Array.isArray(lesson.a) ? lesson.a.map(String) : [];
+  const correctIndex = Number.isInteger(lesson.correct) ? lesson.correct : 0;
+  const answer = source[correctIndex] || 'Review the lesson';
+  const distractors = source.filter((_,i)=>i!==correctIndex);
+  while (distractors.length<2) distractors.push('Not stated in the lesson');
+  const variants = [
+    q=>q,
+    q=>'Choose the best answer: '+q,
+    q=>'Check your understanding. '+q,
+    q=>'Which option is correct? '+q,
+    q=>'Think carefully and answer: '+q,
+    q=>'From this lesson, '+q,
+    q=>'Select the correct response. '+q,
+    q=>'Apply what you learned: '+q,
+    q=>'What is the correct answer to this question? '+q,
+    q=>'Show what you remember: '+q
+  ];
+  return Array.from({length:30},(_,i)=>{
+    const tier=Math.floor(i/10), raw=[answer,distractors[0],distractors[1]];
+    const shift=i%3, choices=raw.slice(shift).concat(raw.slice(0,shift));
+    return {
+      q:variants[i%10](lesson.q||('What is the main idea of '+lesson.title+'?')),
+      a:choices, correct:choices.indexOf(answer),
+      explain:lesson.explain||'Review the lesson notes and try again.',
+      difficulty:tier===0?'Easy':tier===1?'Medium':'Challenge'
+    };
+  });
+};
