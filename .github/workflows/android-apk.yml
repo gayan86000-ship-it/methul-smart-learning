@@ -42,6 +42,28 @@ jobs:
         run: npx cap add android
       - name: Sync Android project
         run: npx cap sync android
+      - name: Apply Methul and Senula launcher icon
+        run: |
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/values android/app/src/main/res/mipmap-anydpi android/app/src/main/res/mipmap-anydpi-v26
+          cat > android/app/src/main/res/drawable/ic_launcher_foreground.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="512" android:viewportHeight="512">
+            <path android:fillColor="#FFFFFFFF" android:pathData="M88,166 C142,144 202,153 256,184 L256,370 C201,339 143,333 88,356 Z"/>
+            <path android:fillColor="#FFDCEAFF" android:pathData="M424,166 C370,144 310,153 256,184 L256,370 C311,339 369,333 424,356 Z"/>
+            <path android:fillColor="#FF2866C7" android:pathData="M122,220 L214,241 L214,257 L122,236 Z M122,270 L214,291 L214,307 L122,286 Z M298,241 L390,220 L390,236 L298,257 Z M298,291 L390,270 L390,286 L298,307 Z"/>
+            <path android:fillColor="#FFFFD66B" android:pathData="M256,76 L274,116 L318,121 L285,151 L294,194 L256,172 L218,194 L227,151 L194,121 L238,116 Z"/>
+          </vector>
+          EOF
+          cat > android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
+          <resources><color name="ic_launcher_background">#173B73</color></resources>
+          EOF
+          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@color/ic_launcher_background"/>
+            <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+          </adaptive-icon>
+          EOF
+          cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+          cp android/app/src/main/res/drawable/ic_launcher_foreground.xml android/app/src/main/res/mipmap-anydpi/ic_launcher.xml
       - name: Build debug APK
         run: |
           cd android
@@ -50,7 +72,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: methul-senula-debug-apk
+          name: methul-senula-debug-apk-v2
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
