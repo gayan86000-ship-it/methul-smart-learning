@@ -30,8 +30,8 @@
 <section id="englishSpeaking" class="hidden">
 <button class="back" data-home>← මුල් පිටුව</button><div class="panel">
 <h2>🇬🇧 English Speaking</h2><p>AI English Teacher සමඟ ඉංග්‍රීසියෙන් කතා කරන්න, අලුත් වචන ඉගෙනගන්න සහ ඔබේ වාක්‍ය නිවැරදි කරගන්න.</p>
-<div class="callout" style="margin:12px 0"><b>🔊 Voice + 💬 Text</b><p style="margin:6px 0 0">ඔබේ හඬ හෝ අකුරු භාවිතයෙන් කතා කරන්න. AI ගුරුවරයාගේ පිළිතුර අකුරුවලින් පෙන්වා ඉංග්‍රීසි හඬින් කියවයි.</p></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="action" id="englishMic" type="button">🎙️ Speak</button><button class="action" id="englishWords" type="button" style="background:#0f766e">📖 New Words</button><button class="action" id="englishRoleplay" type="button" style="background:#7c3aed">🗣️ Speaking Practice</button><button class="action" id="englishStopVoice" type="button" style="background:#64748b">■ Stop Voice</button></div>
+<div class="callout" style="margin:12px 0"><b>🔊 Voice + 💬 Text</b><p style="margin:6px 0 0">Live Conversation ආරම්භ කළාම AI ගුරුවරයා කතා කරයි. ඉන්පසු ඔබේ පිළිතුර මයික් එකෙන් අසාගෙන නැවත සංවාදය කරගෙන යයි. කැමති නම් අකුරුවලින්ද කතා කළ හැක.</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="action" id="englishLive" type="button" style="background:#047857">🗣️ Start Live Conversation</button><button class="action" id="englishMic" type="button">🎙️ Speak</button><button class="action" id="englishWords" type="button" style="background:#0f766e">📖 New Words</button><button class="action" id="englishRoleplay" type="button" style="background:#7c3aed">🗣️ Speaking Practice</button><button class="action" id="englishStopVoice" type="button" style="background:#64748b">■ Stop Voice</button></div>
 <p class="sub" id="englishMicStatus" aria-live="polite">Microphone භාවිතයට අවසර ඉල්ලුවහොත් Allow කරන්න. නැතිනම් පහතින් ටයිප් කරන්න.</p>
 <label for="englishInput"><b>Your message / ඔබේ පණිවිඩය</b></label><textarea class="field" id="englishInput" rows="3" maxlength="800" placeholder="Hello! My name is Methul. I want to practise English."></textarea>
 <button class="action" id="englishSend" type="button">Send / පිළිතුර ලබාගන්න</button> <button class="action" id="englishClear" type="button" style="background:#64748b;margin-left:6px">Clear Chat</button>
@@ -756,7 +756,7 @@ $('startDaily').onclick=()=>{const bank=getLessonBank();const pool=subjects.flat
 $('askButton').onclick=async()=>{const q=$('askInput').value.trim();if(!q)return;const btn=$('askButton'),out=$('teacherAnswer');btn.disabled=true;btn.textContent='පිළිතුර සකස් කරමින්...';out.classList.remove('hidden');out.textContent='AI ගුරුතුමාගෙන් පිළිතුර ලබාගනිමින් සිටිමු...';try{const response=await fetch('https://methul-smart-learning-api.gayan86000.workers.dev/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:q,grade:String(grade)})});const data=await response.json();if(!response.ok){if(data.retryable)throw new Error('Gemini සේවාව මේ මොහොතේ කාර්යබහුලයි. එම Gemini සේවාවෙන් ස්වයංක්‍රීයව නැවත උත්සාහ කළා. කරුණාකර මිනිත්තුවකින් නැවත ප්‍රශ්නය යොමු කරන්න.');throw new Error((data.error||'දැනට පිළිතුර ලබාගත නොහැක.')+(data.detail?'\nවිස්තරය: '+data.detail:''));}out.textContent=data.answer+(Number.isFinite(data.remainingToday)?'\n\nඅද ඉතිරි නොමිලේ ප්‍රශ්න: '+data.remainingToday:'');}catch(err){out.textContent=err.message||'සම්බන්ධතාවයේ ගැටලුවක්. නැවත උත්සාහ කරන්න.';}finally{btn.disabled=false;btn.textContent='පිළිතුර ලබාගන්න';}};
 
 /* English Speaking tab: reuses the existing Gemini-powered /ask endpoint. */
-let englishChat=[],englishRecognition=null;
+let englishChat=[],englishRecognition=null,englishHandsFree=false;
 function renderEnglishChat(){
  const box=$('englishConversation');if(!box)return;box.innerHTML='';
  if(!englishChat.length){box.textContent='AI Teacher: Hello! I am your English teacher. What did you do today?';return;}
@@ -769,8 +769,8 @@ function englishSpokenPart(answer){
 }
 async function sendEnglishMessage(message,kind='chat'){
  const q=String(message||'').trim();if(!q)return;const send=$('englishSend'),input=$('englishInput'),status=$('englishMicStatus');if(send.disabled)return;
- englishChat.push({role:'user',text:q});renderEnglishChat();if(kind==='chat'&&input)input.value='';send.disabled=true;send.textContent='Thinking...';status.textContent='AI English Teacher is preparing your answer...';
- const history=englishChat.slice(-7).map(x=>(x.role==='user'?'Student: ':'Teacher: ')+x.text).join('\n');
+ if(kind!=='opening'){englishChat.push({role:'user',text:q});renderEnglishChat();}if(kind==='chat'&&input)input.value='';send.disabled=true;send.textContent='Thinking...';status.textContent='AI English Teacher is preparing your answer...';
+ const history=englishChat.slice(-10).map(x=>(x.role==='user'?'Student: ':'Teacher: ')+x.text).join('\n');
  const prompt=[
  'You are a kind, patient English-speaking teacher for a Sri Lankan school child in Grades 5–7.',
  'Teach English through friendly daily-life conversation. Be encouraging and use age-appropriate simple English.',
@@ -788,10 +788,39 @@ async function sendEnglishMessage(message,kind='chat'){
  try{
   const response=await fetch('https://methul-smart-learning-api.gayan86000.workers.dev/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:prompt,grade:String(grade)})});const data=await response.json();
   if(!response.ok){if(data.retryable)throw new Error('Gemini සේවාව තාවකාලිකව කාර්යබහුලයි. මිනිත්තුවකින් නැවත උත්සාහ කරන්න.');throw new Error(data.error||'පිළිතුර ලබාගත නොහැක.');}
-  const answer=String(data.answer||'Please try again.');englishChat.push({role:'assistant',text:answer});renderEnglishChat();const spoken=englishSpokenPart(answer);if(spoken&&'speechSynthesis' in window)speakLearningText(spoken,'en');status.textContent='පිළිතුර ලැබුණා. නැවත කතා කිරීමට හෝ ටයිප් කිරීමට පුළුවන්.';
+  const answer=String(data.answer||'Please try again.');englishChat.push({role:'assistant',text:answer});renderEnglishChat();const spoken=englishSpokenPart(answer);if(spoken&&'speechSynthesis' in window){if(englishHandsFree)speakEnglishTurn(spoken);else speakLearningText(spoken,'en');}status.textContent=englishHandsFree?'AI ගුරුවරයා කතා කරයි. ඉන්පසු ඔබට පිළිතුරු දෙන්න පුළුවන්.':'පිළිතුර ලැබුණා. නැවත කතා කිරීමට හෝ ටයිප් කිරීමට පුළුවන්.';
  }catch(err){const message=err.message||'Connection error. Please try again.';englishChat.push({role:'assistant',text:message});renderEnglishChat();status.textContent=message;}
  finally{send.disabled=false;send.textContent='Send / පිළිතුර ලබාගන්න';}
 }
+function startEnglishListening(){
+ if(!englishHandsFree)return;
+ const SpeechAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechAPI){$('englishMicStatus').textContent='මෙම browser එකේ automatic voice conversation සහාය නැහැ. පහතින් ටයිප් කර Send කරන්න.';englishHandsFree=false;$('englishLive').textContent='🗣️ Start Live Conversation';return;}
+ try{
+  const rec=new SpeechAPI();englishRecognition=rec;rec.lang='en-GB';rec.interimResults=false;rec.maxAlternatives=1;
+  $('englishMicStatus').textContent='🎙️ දැන් ඔබේ වාරයයි. ඉංග්‍රීසියෙන් කතා කරන්න...';
+  rec.onresult=e=>{const said=Array.from(e.results).map(r=>r[0].transcript).join(' ').trim();englishRecognition=null;if(englishHandsFree&&said)sendEnglishMessage(said,'voice');};
+  rec.onerror=e=>{englishRecognition=null;if(englishHandsFree){$('englishMicStatus').textContent=e.error==='not-allowed'?'Microphone අවසරය ලබාදෙන්න.':'හඬ හඳුනාගැනීමට නොහැකි වුණා. නැවත උත්සාහ කරන්න හෝ ටයිප් කරන්න.';}};
+  rec.onend=()=>{if(englishRecognition===rec)englishRecognition=null;};
+  rec.start();
+ }catch(e){englishRecognition=null;$('englishMicStatus').textContent='Microphone ආරම්භ කළ නොහැක. Speak බොත්තම හෝ typing භාවිත කරන්න.';}
+}
+function speakEnglishTurn(text){
+ if(!englishHandsFree||!('speechSynthesis' in window))return;
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(String(text||''));u.lang='en-GB';u.rate=0.82;
+ const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^en-GB$/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(voice)u.voice=voice;
+ u.onend=()=>{if(englishHandsFree)startEnglishListening();};
+ u.onerror=()=>{if(englishHandsFree)startEnglishListening();};
+ window.speechSynthesis.speak(u);
+}
+$('englishLive').onclick=()=>{
+ if(englishHandsFree){englishHandsFree=false;if(englishRecognition){try{englishRecognition.stop()}catch(e){}englishRecognition=null;}stopLearningVoice();$('englishLive').textContent='🗣️ Start Live Conversation';$('englishMicStatus').textContent='Live Conversation නතර කළා. නැවත ආරම්භ කිරීමට බොත්තම ඔබන්න.';return;}
+ const SpeechAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechAPI){$('englishMicStatus').textContent='මෙම browser එකේ automatic voice conversation පහසුකම නැහැ. Chrome Android භාවිත කරන්න හෝ අකුරුවලින් කතා කරන්න.';return;}
+ englishHandsFree=true;$('englishLive').textContent='⏹ Stop Live Conversation';$('englishMicStatus').textContent='AI ගුරුවරයා සංවාදය ආරම්භ කරයි...';
+ sendEnglishMessage('Start our English speaking practice. Greet me warmly and ask one very simple question. Wait for my answer.','opening');
+};
 $('englishSend').onclick=()=>sendEnglishMessage($('englishInput').value,'chat');
 $('englishInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendEnglishMessage($('englishInput').value,'chat')}});
 $('englishMic').onclick=()=>{
@@ -804,8 +833,8 @@ $('englishMic').onclick=()=>{
 };
 $('englishWords').onclick=()=>sendEnglishMessage('Please teach me five useful English vocabulary words for everyday life. Include Sinhala meanings and easy pronunciation hints.','vocabulary');
 $('englishRoleplay').onclick=()=>sendEnglishMessage('Let us practise a daily-life English conversation. You are a friendly shopkeeper. Start by asking me one simple question. Wait for my answer.','roleplay');
-$('englishStopVoice').onclick=()=>{stopLearningVoice();$('englishMicStatus').textContent='Voice playback නතර කළා.';};
-$('englishClear').onclick=()=>{stopLearningVoice();englishChat=[];renderEnglishChat();$('englishMicStatus').textContent='අලුත් සංවාදයක් ආරම්භ කරන්න.';};renderEnglishChat();
+$('englishStopVoice').onclick=()=>{englishHandsFree=false;if(englishRecognition){try{englishRecognition.stop()}catch(e){}englishRecognition=null;}stopLearningVoice();$('englishLive').textContent='🗣️ Start Live Conversation';$('englishMicStatus').textContent='Voice playback සහ Live Conversation නතර කළා.';};
+$('englishClear').onclick=()=>{englishHandsFree=false;if(englishRecognition){try{englishRecognition.stop()}catch(e){}englishRecognition=null;}$('englishLive').textContent='🗣️ Start Live Conversation';stopLearningVoice();englishChat=[];renderEnglishChat();$('englishMicStatus').textContent='අලුත් සංවාදයක් ආරම්භ කරන්න.';};renderEnglishChat();
 
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('installApp').hidden=false});
