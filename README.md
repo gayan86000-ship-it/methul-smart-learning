@@ -29,8 +29,13 @@ A mobile-first learning app for Methul, supporting Grade 6 and Grade 7.
 https://gayan86000-ship-it.github.io/methul-smart-learning/
 
 ## Official learning resources
-Use the official e-Thaksalawa course catalogue for the current textbook/module sequence, teacher instructions and available past papers:
-https://e-thaksalawa.moe.gov.lk/lcms/course/index.php?categoryid=29
+Use the official e-Thaksalawa course catalogues for the correct grade and medium:
+- Grade 6 Sinhala medium: https://e-thaksalawa.moe.gov.lk/lcms/course/index.php?categoryid=41
+- Grade 6 English medium: https://e-thaksalawa.moe.gov.lk/lcms/course/index.php?categoryid=30
+- Grade 7 Sinhala medium: https://e-thaksalawa.moe.gov.lk/lcms/course/index.php?categoryid=44
+- Grade 7 English medium: https://e-thaksalawa.moe.gov.lk/lcms/course/index.php?categoryid=33
+
+Use the official catalogue for the current sequence, teacher instructions and available past papers.
 
 ## Important curriculum note
 The app's lesson library is being expanded in stages. The lessons written inside the app are original study explanations and practice activities; they are not a complete or officially certified copy of every lesson in the national syllabus yet. The full topic-by-topic coverage must be checked against the correct grade, medium and current Ministry/NIE textbook or module. Official e-Thaksalawa resources are linked rather than copied wholesale. Grade 6 curriculum changes scheduled for 2027 also need to be reflected when the new official modules are released.
