@@ -7,7 +7,7 @@ A mobile-first, single-student learning app prepared for Methul. It supports Gra
 - Grade 6 and Grade 7 selection
 - Mathematics, Science and English Language lessons in English
 - Sinhala, History and ICT learning content in Sinhala
-- Grade-specific sample lessons and interactive practice questions across six subjects (not yet a complete official syllabus)
+- Grade-specific sample lessons and interactive practice questions across eight subjects (not yet a complete official syllabus)
 - Lesson completion tracking stored locally on the device
 - Direct links to official Ministry of Education e-Thaksalawa course resources
 - Daily quiz with randomized questions, subject-specific practice and a six-subject practice exam
@@ -26,3 +26,6 @@ A GitHub Actions workflow is configured to build a debug APK whenever the app fi
 This is a working learning-app foundation, not yet a complete official Sri Lankan syllabus. The lessons currently included are sample learning material and should be expanded and checked against the current Grade 6 and Grade 7 curriculum. Progress is stored locally on the device; it does not yet sync to a parent phone. The app links to official e-Thaksalawa resources rather than copying or republishing their full content. The in-app lesson library is still sample content and is not yet a complete, independently verified Grade 6/7 syllabus. A verified past-paper archive, full coverage of all subjects and units, parent PIN/report access, cross-device cloud sync, and a verified live end-to-end AI tutor test remain outstanding. The AI tutor backend is configured separately; do not treat it as verified until its live endpoint is tested. The JSON backup can be downloaded from the progress report, stored or shared manually, and restored on this device using the Restore Backup control. Restoring replaces the current local progress history.
 
 This project is independent of all Alawala Aluminium repositories.
+
+
+English-medium subjects include IT and Civic Education for Grades 6 and 7.
