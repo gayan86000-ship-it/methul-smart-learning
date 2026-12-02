@@ -12,7 +12,7 @@
 </style>
 </head>
 <body><main class="app">
-<header class="top"><div class="topline"><div class="brand">🎓 මෙතුල් Smart Learning</div><span class="pill">METHUL’S LEARNING SPACE</span></div><h1 id="greeting">ආයුබෝවන් මෙතුල්! 👋</h1><p>ඔයාගේම ඉගෙනුම් අවකාශයට සාදරයෙන් පිළිගනිමු. දවසින් දවස දැනුමෙන් ඉදිරියට යමු.</p></header>
+<header class="top"><div class="topline"><div class="brand">🎓 මෙතුල් Smart Learning</div><button class="pill" id="installApp" hidden style="color:white;cursor:pointer">📲 App Install</button></div><h1 id="greeting">ආයුබෝවන් මෙතුල්! 👋</h1><p>ඔයාගේම ඉගෙනුම් අවකාශයට සාදරයෙන් පිළිගනිමු. දවසින් දවස දැනුමෙන් ඉදිරියට යමු.</p></header>
 <div class="content">
 <section id="home">
 <div class="section"><div class="sectionhead"><h2>මෙතුල්ගේ ශ්‍රේණිය තෝරන්න</h2><span class="sub">Select your grade</span></div><div class="grades"><button class="grade active" data-grade="6"><strong>Grade 6</strong><span>6 ශ්‍රේණිය</span></button><button class="grade" data-grade="7"><strong>Grade 7</strong><span>7 ශ්‍රේණිය</span></button></div></div>
@@ -74,6 +74,10 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let v=b.datas
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));
 $('startDaily').onclick=()=>{const bank=grade===7?grade7Lessons:lessons;startQuiz([bank.math[0],bank.science[0],bank.english[0]])};
 $('askButton').onclick=()=>{let q=$('askInput').value.trim();if(!q)return;$('teacherAnswer').classList.remove('hidden');$('teacherAnswer').textContent='ඔබේ ප්‍රශ්නය: “'+q+'”\n\nපළමුව පාඩමේ අදාළ කොටස නැවත කියවන්න. ප්‍රධාන වචන සටහන් කරගෙන උදාහරණයක් සමඟ විසඳීමට උත්සාහ කරන්න. සම්පූර්ණ AI ගුරු සේවාව ඉදිරි සංස්කරණයකදී සම්බන්ධ කෙරේ.'};
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('installApp').hidden=false});
+$('installApp').onclick=async()=>{if(!installPrompt){$('installApp').textContent='Chrome Menu → Install app';return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').hidden=true};
+window.addEventListener('appinstalled',()=>{$('installApp').hidden=true});
 renderSubjects();updateProgress();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
