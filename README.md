@@ -1,22 +1,22 @@
 # මෙතුල් Smart Learning
 
-A mobile-first learning app for Grade 6 and Grade 7 students. Built as an installable Progressive Web App (PWA), with an Android APK pathway planned for a later stage.
+A mobile-first, single-student learning app prepared for Methul. It supports Grade 6 and Grade 7 and is designed to be installed on an Android phone as a Progressive Web App (PWA).
 
-## Current MVP
+## Available in this version
+- Personal welcome screen for Methul; no multi-student accounts
 - Grade 6 and Grade 7 selection
-- Subject areas: Mathematics, Science, English Language, Sinhala, History and ICT
-- Mathematics, Science and English sample content in English; other sample content in Sinhala
-- Sample lessons and interactive quizzes
-- Daily quiz, learning progress stored on the device, and a basic AI-teacher placeholder
-- PWA manifest, app icon and offline cache
+- Mathematics, Science and English Language lessons in English
+- Sinhala, History and ICT learning content in Sinhala
+- Grade-specific sample lessons and interactive practice questions
+- Daily quiz, score tracking and on-device progress report
+- PWA manifest, install prompt, app icon and offline cache
 
-## Run locally
-Open `index.html` through a local static web server. For install/offline support, serve the repository over HTTPS.
-
-## Publish with GitHub Pages
-In GitHub, open **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then save. After publishing, open the Pages URL on Android Chrome and choose **Install app** or **Add to Home screen**.
+## Install on Android
+1. Publish this repository using GitHub Pages (Settings → Pages → Deploy from a branch → main → /(root)).
+2. Open the published HTTPS website in Google Chrome on the Android phone.
+3. Tap **App Install** when it appears. If it does not appear, use Chrome's menu → **Install app** or **Add to Home screen**.
 
 ## Important
-This is the first working foundation, not a complete official syllabus or a live AI tutor. Lesson content is sample material and must be expanded and checked against the current Sri Lankan Grade 6 and Grade 7 curriculum before classroom use. Parent reports, full past-paper library, secure accounts/cloud sync, live AI integration and native APK packaging are planned next.
+This is a working learning-app foundation, not yet a complete official Sri Lankan syllabus. The lessons currently included are sample learning material and should be expanded and checked against the current Grade 6 and Grade 7 curriculum. Progress is stored locally on the device; it does not yet sync to a parent phone. The AI Teacher is a placeholder, not a live AI service. Past-paper library, parent PIN/report access, cloud backup, live AI integration and a native APK build are future stages.
 
 This project is independent of all Alawala Aluminium repositories.
