@@ -160,9 +160,9 @@ buildLessonPractice = function(lesson, subjectId) {
    else add('Which is greater: −'+a+' or −'+b+'?',String(-a),String(-b),'0','On a number line, −'+a+' is to the right of −'+b+'.');
   } else if(/estimation|rounding/.test(t)){
    const x=124+k*37+scale*13,unit=[10,100,1000][i%3],ans=Math.round(x/unit)*unit;
-   add('Round '+x.toLocaleString('en-US')+' to the nearest '+unit+'.',ans.toLocaleString('en-US'),(ans+unit).toLocaleString('en-US'),Math.max(0,ans-unit).toLocaleString('en-US'),'Rounding '+x+' to the nearest '+unit+' gives '+ans+'.');
+   add('Round '+x.toLocaleString('en-US')+' to the nearest '+unit+'.',ans.toLocaleString('en-US'),(ans+unit).toLocaleString('en-US'),(ans+2*unit).toLocaleString('en-US'),'Rounding '+x+' to the nearest '+unit+' gives '+ans+'.');
   } else if(/angle/.test(t)){
-   if(i%3===0){const a=35+k*7,ans=180-a;add('One angle on a straight line is '+a+'°. Find the adjacent angle.',ans+'°',a+'°',(180+a)+'°','Angles on a straight line add to 180°: 180° − '+a+'° = '+ans+'°.');}
+   if(i%3===0){const a=35+(k*4)%120,ans=180-a;add('One angle on a straight line is '+a+'°. Find the adjacent angle.',ans+'°',a+'°',(180+a)+'°','Angles on a straight line add to 180°: 180° − '+a+'° = '+ans+'°.');}
    else if(i%3===1){const a=20+k*5,ans=360-a;add('An angle around a point is '+a+'°. What is the remaining angle?',ans+'°',(180-a)+'°',a+'°','Angles around a point add to 360°: 360° − '+a+'° = '+ans+'°.');}
    else {const a=25+(k%20)*7,ans=a<90?'Acute':a===90?'Right':a<180?'Obtuse':'Straight';add('An angle of '+a+'° is which type?',ans,'Acute','Right',a+'° is '+ans.toLowerCase()+'.');}
   } else if(/direction/.test(t)){
@@ -171,8 +171,10 @@ buildLessonPractice = function(lesson, subjectId) {
    add('You are facing '+face+'. Which direction will you face after turning '+degrees+'° clockwise?',ans,dirs[(idx+steps+1)%8],dirs[(idx+steps+2)%8],degrees+'° equals '+steps+' compass step(s) of 45° clockwise, ending at '+ans+'.');
   } else if(/fraction/.test(t)){
    const d=[4,5,6,8,10,12,15,20,7,9][(baseK-1+tier*3)%10],a=1+(baseK*2+tier*3)%(d-2),b=1+(baseK*3+tier*5)%(d-a);
-   if(i%3===0){const sum=a+b;add('Calculate '+a+'/'+d+' + '+b+'/'+d+'.',sum+'/'+d,(sum+1)+'/'+d,(sum-1)+'/'+d,'Same denominator: add numerators '+a+' + '+b+' = '+sum+'.');}
-   else if(i%3===1){const x=Math.max(a,b),y=Math.min(a,b);add('Calculate '+x+'/'+d+' − '+y+'/'+d+'.',(x-y)+'/'+d,(x+y)+'/'+d,(x-y+1)+'/'+d,'Same denominator: subtract numerators '+x+' − '+y+' = '+(x-y)+'.');}
+   if(i%5===0){const sum=a+b;add('Calculate '+a+'/'+d+' + '+b+'/'+d+'.',sum+'/'+d,(sum+1)+'/'+d,(sum+2)+'/'+d,'Same denominator: add numerators '+a+' + '+b+' = '+sum+'.');}
+   else if(i%5===1){const x=Math.max(a,b),y=Math.min(a,b);add('Calculate '+x+'/'+d+' − '+y+'/'+d+'.',(x-y)+'/'+d,(x+y)+'/'+d,(x-y+1)+'/'+d,'Same denominator: subtract numerators '+x+' − '+y+' = '+(x-y)+'.');}
+   else if(i%5===2){add('Multiply '+a+'/'+d+' by '+b+'/'+d+'.',(a*b)+'/'+(d*d),(a+b)+'/'+(d*d),(a*b)+'/'+d,'Multiply numerators and denominators: '+a+' × '+b+' over '+d+' × '+d+'.');}
+   else if(i%5===3){add('Divide '+a+'/'+d+' by '+b+'/'+d+'.',a+'/'+b,(a+b)+'/'+d,(a*b)+'/'+(d*d),'Divide by multiplying by the reciprocal: ('+a+'/'+d+') × ('+d+'/'+b+') = '+a+'/'+b+'.');}
    else {const m=2+k,num=1+((baseK+tier)%3);add('Which fraction is equivalent to '+num+'/'+(num+2)+' when both terms are multiplied by '+m+'?',(num*m)+'/'+((num+2)*m),num+'/'+((num+2)*m),(num*m)+'/'+(num+2),'Multiply numerator and denominator by '+m+'.');}
   } else if(/selection|set/.test(t)){
    const a=2+k,b=3+scale;
@@ -180,7 +182,7 @@ buildLessonPractice = function(lesson, subjectId) {
    else {const x=k+1,y=k+4;add('A = {'+x+', '+(x+1)+', '+(x+2)+'} and B = {'+(x+2)+', '+(x+3)+', '+(x+4)+'}. How many elements are in A ∩ B?',1,2,3,'Only '+(x+2)+' is common to both sets.');}
   } else if(/factor|multiple/.test(t)){
    const a=k+2,b=scale+3,v=a*b;
-   if(i%2===0)add('Which number is a factor of '+v+'?',a,a+1,a+2,v+' ÷ '+a+' = '+b+' exactly.');
+   if(i%2===0)add('Which number is a factor of '+v+'?',a,v+1,v+2,v+' ÷ '+a+' = '+b+' exactly.');
    else add('What is the '+(k+1)+'th multiple of '+a+'?',a*(k+1),a*(k+1)+a,a*(k+1)-a,a+' × '+(k+1)+' = '+(a*(k+1))+'.');
   } else if(/rectilinear|polygon|construction/.test(t)){
    const sides=3+k,name=sides===3?'triangle':sides===4?'quadrilateral':sides===5?'pentagon':sides===6?'hexagon':sides===7?'heptagon':sides===8?'octagon':sides+'-sided polygon';
@@ -217,7 +219,7 @@ buildLessonPractice = function(lesson, subjectId) {
    const a=k+1,b=k+2,m=scale+1;add('Simplify the ratio '+(a*m)+':'+(b*m)+'.',a+':'+b,(a+1)+':'+b,a+':'+(b+1),'Divide both terms by '+m+' to get '+a+':'+b+'.');
   } else if(/percentage/.test(t)){
    const p=[5,10,15,20,25,30,40,50][i%8],v=(k+2)*10,ans=p*v/100;
-   add('Find '+p+'% of '+v+'.',ans,ans+5,ans-5,(p/100)+' × '+v+' = '+ans+'.');
+   add('Find '+p+'% of '+v+'.',ans,ans+5,Math.max(0,ans-1),(p/100)+' × '+v+' = '+ans+'.');
   } else if(/area/.test(t)){
    const a=k+3,b=scale+4;add('Find the area of a rectangle '+a+' cm by '+b+' cm.',a*b+' cm²',(a+b)+' cm²',(2*(a+b))+' cm²','Area = '+a+' × '+b+' = '+a*b+' cm².');
   } else if(/volume/.test(t)){
@@ -225,7 +227,7 @@ buildLessonPractice = function(lesson, subjectId) {
   } else if(/cartesian/.test(t)){
    const x=k+1,y=scale+4;add('What is the y-coordinate of point ('+x+', '+y+')?',y,x,x+y,'In (x, y), the second number is the y-coordinate.');
   } else if(/data collection|data representation|data interpretation/.test(t)){
-   const a=k+2,b=scale+3,c=k+4,sum=a+b+c;
+   const a=k+2,b=a+2,c=a+4,sum=a+b+c;
    if(i%2===0)add('Three groups have '+a+', '+b+' and '+c+' pupils. Find the total.',sum,sum+2,sum-2,a+' + '+b+' + '+c+' = '+sum+'.');
    else {const vals=[a,b,b,c];add('Find the mode of '+vals.join(', ')+'.',b,a,c,b+' occurs more often than the other values.');}
   } else if(/scale diagram/.test(t)){
@@ -237,7 +239,7 @@ buildLessonPractice = function(lesson, subjectId) {
    const red=k+1,blue=12+tier*10,den=red+blue;
    add('A bag contains '+red+' red counters and '+blue+' blue counters. What is the probability of picking a red counter?',red+'/'+den,(red+1)+'/'+den,blue+'/'+den,'Favourable outcomes ÷ total outcomes = '+red+'/'+den+'.');
   } else if(/parallel/.test(t)){
-   const a=45+k*3;add('One corresponding angle is '+a+'°. Find the other corresponding angle.',a+'°',(180-a)+'°','180°','Corresponding angles between parallel lines are equal.');
+   const a=47+k*3;add('One corresponding angle is '+a+'°. Find the other corresponding angle.',a+'°',(180-a)+'°','180°','Corresponding angles between parallel lines are equal.');
   } else {
    const a=k+5,b=scale+4;add(lesson.q||('Solve a question about '+lesson.title+'.'),a+b,a+b+1,a+b-1,a+' + '+b+' = '+(a+b)+'.');
   }
