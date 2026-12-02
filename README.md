@@ -7,8 +7,9 @@ A mobile-first, single-student learning app prepared for Methul. It supports Gra
 - Grade 6 and Grade 7 selection
 - Mathematics, Science and English Language lessons in English
 - Sinhala, History and ICT learning content in Sinhala
-- Grade-specific sample lessons and interactive practice questions
-- Daily quiz, score tracking and on-device progress report
+- Expanded grade-specific sample lessons and interactive practice questions across all six subjects
+- Daily quiz and a six-subject practice exam
+- Quiz score history, printable progress report and downloadable JSON backup
 - PWA manifest, install prompt, app icon and offline cache
 
 ## Install on Android
@@ -17,6 +18,6 @@ A mobile-first, single-student learning app prepared for Methul. It supports Gra
 3. Tap **App Install** when it appears. If it does not appear, use Chrome's menu → **Install app** or **Add to Home screen**.
 
 ## Important
-This is a working learning-app foundation, not yet a complete official Sri Lankan syllabus. The lessons currently included are sample learning material and should be expanded and checked against the current Grade 6 and Grade 7 curriculum. Progress is stored locally on the device; it does not yet sync to a parent phone. The AI Teacher is a placeholder, not a live AI service. Past-paper library, parent PIN/report access, cloud backup, live AI integration and a native APK build are future stages.
+This is a working learning-app foundation, not yet a complete official Sri Lankan syllabus. The lessons currently included are sample learning material and should be expanded and checked against the current Grade 6 and Grade 7 curriculum. Progress is stored locally on the device; it does not yet sync to a parent phone. The AI Teacher is a placeholder, not a live AI service. The full official syllabus, verified past-paper library, parent PIN/report access, cross-device cloud sync, live AI integration and a native APK build are still future stages. The JSON backup can be downloaded from the progress report and stored or shared manually.
 
 This project is independent of all Alawala Aluminium repositories.
