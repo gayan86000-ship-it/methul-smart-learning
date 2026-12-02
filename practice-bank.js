@@ -174,7 +174,7 @@ buildLessonPractice = function(lesson, subjectId) {
    const d=[4,5,6,8,10,12,15,20,7,9][(baseK-1+tier*3)%10],a=1+(baseK*2+tier*3)%(d-2),b=1+(baseK*3+tier*5)%(d-a);
    if(i%5===0){const sum=a+b;add('Calculate '+a+'/'+d+' + '+b+'/'+d+'.',sum+'/'+d,(sum+1)+'/'+d,(sum+2)+'/'+d,'Same denominator: add numerators '+a+' + '+b+' = '+sum+'.');}
    else if(i%5===1){const x=Math.max(a,b),y=Math.min(a,b);add('Calculate '+x+'/'+d+' − '+y+'/'+d+'.',(x-y)+'/'+d,(x+y)+'/'+d,(x-y+1)+'/'+d,'Same denominator: subtract numerators '+x+' − '+y+' = '+(x-y)+'.');}
-   else if(i%5===2){add('Multiply '+a+'/'+d+' by '+b+'/'+d+'.',(a*b)+'/'+(d*d),(a+b)+'/'+(d*d),(a*b)+'/'+d,'Multiply numerators and denominators: '+a+' × '+b+' over '+d+' × '+d+'.');}
+   else if(i%5===2){add('Multiply '+a+'/'+d+' by '+b+'/'+d+'.',(a*b)+'/'+(d*d),(a*b+1)+'/'+(d*d),(a*b)+'/'+(d*d+1),'Multiply numerators and denominators: '+a+' × '+b+' over '+d+' × '+d+'.');}
    else if(i%5===3){add('Divide '+a+'/'+d+' by '+b+'/'+d+'.',a+'/'+b,(a+b)+'/'+d,(a*b)+'/'+(d*d),'Divide by multiplying by the reciprocal: ('+a+'/'+d+') × ('+d+'/'+b+') = '+a+'/'+b+'.');}
    else {const m=2+k,num=1+((baseK+tier)%3);add('Which fraction is equivalent to '+num+'/'+(num+2)+' when both terms are multiplied by '+m+'?',(num*m)+'/'+((num+2)*m),num+'/'+((num+2)*m),(num*m)+'/'+(num+2),'Multiply numerator and denominator by '+m+'.');}
   } else if(/selection|set/.test(t)){
@@ -238,7 +238,7 @@ buildLessonPractice = function(lesson, subjectId) {
    add('Can a regular '+sides+'-sided polygon tessellate by itself without gaps?',canTile?'Yes':'No',canTile?'No':'Yes','Only with circles','A regular '+sides+'-gon has interior angle '+angle.toFixed(1)+'°. It tessellates alone only when a whole number of its angles fit around 360°.');
   } else if(/likelihood/.test(t)){
    const red=k+1,blue=12+tier*10,den=red+blue;
-   add('A bag contains '+red+' red counters and '+blue+' blue counters. What is the probability of picking a red counter?',red+'/'+den,(red+1)+'/'+den,blue+'/'+den,'Favourable outcomes ÷ total outcomes = '+red+'/'+den+'.');
+   add('A bag contains '+red+' red counters and '+blue+' blue counters. What is the probability of picking a red counter?',red+'/'+den,(red+2)+'/'+den,(red+3)+'/'+den,'Favourable outcomes ÷ total outcomes = '+red+'/'+den+'.');
   } else if(/parallel/.test(t)){
    const a=47+k*3;add('One corresponding angle is '+a+'°. Find the other corresponding angle.',a+'°',(180-a)+'°','180°','Corresponding angles between parallel lines are equal.');
   } else {
