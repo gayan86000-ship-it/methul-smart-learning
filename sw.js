@@ -1,5 +1,5 @@
-const CACHE='methul-senula-v57';
-const FILES=['./','./index.html','./practice-bank.js','./grade6-completion.js','./manifest.json','./icon.svg'];
+const CACHE='methul-senula-v58';
+const FILES=['./','./index.html','./practice-bank.js','./grade6-completion.js','./grade6-units.js','./manifest.json','./icon.svg'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
