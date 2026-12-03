@@ -289,3 +289,12 @@ buildLessonPractice = function(lesson, subjectId) {
  }
  return _buildLessonPracticeBeforeGrade6Expansion(lesson,subjectId);
 };
+
+/* Prefer the authored Grade 6 question sets when a lesson supplies them. */
+const _buildLessonPracticeWithGrade6Sets = buildLessonPractice;
+buildLessonPractice = function(lesson, subjectId) {
+  if (Array.isArray(lesson && lesson.practiceQuestions) && lesson.practiceQuestions.length) {
+    return lesson.practiceQuestions.map((q,i)=>({...q,difficulty:i<2?'Easy':i<4?'Medium':'Challenge'}));
+  }
+  return _buildLessonPracticeWithGrade6Sets(lesson, subjectId);
+};
