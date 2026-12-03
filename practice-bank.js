@@ -290,11 +290,11 @@ buildLessonPractice = function(lesson, subjectId) {
  return _buildLessonPracticeBeforeGrade6Expansion(lesson,subjectId);
 };
 
-/* Prefer the authored Grade 6 question sets when a lesson supplies them. */
+/* Combine authored questions with generated lesson-specific practice so every Grade 6 unit has a useful question bank. */
 const _buildLessonPracticeWithGrade6Sets = buildLessonPractice;
 buildLessonPractice = function(lesson, subjectId) {
-  if (Array.isArray(lesson && lesson.practiceQuestions) && lesson.practiceQuestions.length) {
-    return lesson.practiceQuestions.map((q,i)=>({...q,difficulty:i<2?'Easy':i<4?'Medium':'Challenge'}));
-  }
-  return _buildLessonPracticeWithGrade6Sets(lesson, subjectId);
+  const authored = Array.isArray(lesson && lesson.practiceQuestions) ? lesson.practiceQuestions : [];
+  const generated = _buildLessonPracticeWithGrade6Sets(lesson, subjectId);
+  const merged = authored.concat(generated.filter(q=>q && q.q && !authored.some(a=>a.q===q.q)));
+  return merged.map((q,i)=>({...q,difficulty:q.difficulty||(i<10?'Easy':i<20?'Medium':'Challenge')}));
 };
