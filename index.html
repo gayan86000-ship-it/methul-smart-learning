@@ -989,7 +989,7 @@ $('installApp').onclick=async()=>{if(!installPrompt){$('installApp').textContent
 window.addEventListener('appinstalled',()=>{$('installApp').hidden=true});
 document.querySelectorAll('[data-grade]').forEach(b=>b.classList.toggle('active',Number(b.dataset.grade)===grade));renderSubjects();updateProgress();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script><script src="./phonics.js"></script><script src="./grade6-completion.js"></script><script src="./grade6-units.js"></script><script src="./grade6-term-review.js"></script><script>
+</script><script src="./phonics.js"></script><script src="./grade6-completion.js"></script><script src="./grade6-units.js"></script><script src="./grade6-term-review.js"></script><script src="./grade6-subject-expansion.js"></script><script>
 (()=>{const API="https://methul-smart-learning-cloud.gayan86000.workers.dev", $=id=>document.getElementById(id), authKeys=["methulCloudToken","methulCloudEmail","methulCloudBackupSalt"];let key=null,timer=null,busy=false;
 const status=m=>{if($("cloudStatus"))$("cloudStatus").textContent=m},b64=b=>{const raw=btoa(String.fromCharCode(...new Uint8Array(b)));return raw.split("+").join("-").split("/").join("_").split("=").join("")},un64=s=>{const raw=s.split("-").join("+").split("_").join("/")+"===".slice((s.length+3)%4);return Uint8Array.from(atob(raw),c=>c.charCodeAt(0))};
 async function derive(p,s){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:un64(s),iterations:210000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
