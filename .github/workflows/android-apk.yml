@@ -36,7 +36,7 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html manifest.json icon.svg sw.js www/
+          cp index.html manifest.json icon.svg sw.js practice-bank.js grade6-completion.js grade6-units.js phonics.js grade6-term-review.js www/
       - name: Generate Android project
         run: npx cap add android
       - name: Sync Android project
