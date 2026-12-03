@@ -1028,10 +1028,10 @@ $('backupFile').onchange=async e=>{
    }
   }else{
    if(!data.stats||!Number.isFinite(data.stats.completed)||!Number.isFinite(data.stats.score)||!Array.isArray(data.stats.history))throw new Error('Invalid legacy backup');
-   storage.methulGrade=String([5,6,7].includes(Number(data.grade))?Number(data.grade):6);
+   storage.methulGrade=String([5,6,7,10].includes(Number(data.grade))?Number(data.grade):6);
    storage.methulStats=JSON.stringify({completed:Math.max(0,data.stats.completed),score:Math.max(0,data.stats.score),totalQuestions:Math.max(0,Number(data.stats.totalQuestions)||data.stats.history.reduce((n,x)=>n+(Number(x.total)||0),0)),history:data.stats.history.filter(x=>x&&Number.isFinite(x.score)&&Number.isFinite(x.total)).slice(0,10)});
    storage.methulSubjectStats=JSON.stringify(data.subjectStats&&typeof data.subjectStats==='object'&&!Array.isArray(data.subjectStats)?data.subjectStats:{});
-   storage.methulCompletedLessons=JSON.stringify(Array.isArray(data.completedLessons)?data.completedLessons.filter(x=>typeof x==='string'&&/^([567])-[a-z_]+-\\d+$/.test(x)):[]);
+   storage.methulCompletedLessons=JSON.stringify(Array.isArray(data.completedLessons)?data.completedLessons.filter(x=>typeof x==='string'&&/^(5|6|7|10)-[a-z0-9_]+-\\d+$/.test(x)):[]);
   }
   if(!storage.methulStats||!storage.methulGrade)throw new Error('Missing progress data');
   JSON.parse(storage.methulStats);
