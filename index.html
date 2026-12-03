@@ -781,6 +781,124 @@ grade7Lessons.music_east=[grade7FirstLesson(
  ])];
 /* Keep the selected Grade 7 dashboard to exactly these 12 subjects; Tamil second language remains Grade 6 only. */
 
+
+/* Grade 10: first complete lesson for each selected subject.
+   Unit sequence checked against Sri Lanka e-Thaksalawa / NIE resources. */
+const g10Q=(q,a,correct,explain)=>({q,a,correct,explain});
+const g10Lesson=(title,desc,body,diagram,activity,practiceQuestions)=>({
+ title,desc,body,diagram,activity,practiceQuestions,
+ q:practiceQuestions[0].q,a:practiceQuestions[0].a,
+ correct:practiceQuestions[0].correct,explain:practiceQuestions[0].explain
+});
+grade10Lessons.g10_math=[
+g10Lesson('1. Perimeter','Calculate the perimeter of plane figures and solve practical problems.',
+'Perimeter is the total distance around the boundary of a closed plane figure. It is found by adding the lengths of all its sides. Perimeter is measured in linear units such as millimetres (mm), centimetres (cm), metres (m) and kilometres (km). Do not confuse perimeter with area: perimeter measures the boundary, while area measures the surface enclosed.\\n\\nFor a rectangle, opposite sides are equal. Therefore, Perimeter = 2 × (length + width). For a square, all four sides are equal, so Perimeter = 4 × side length. For a triangle, add the three side lengths.\\n\\nWorked example: A rectangular garden is 12 m long and 7 m wide. Its perimeter is 2 × (12 + 7) = 2 × 19 = 38 m. If a fence is placed all around it, 38 m of fencing is needed, before allowing for gates or extra material.\\n\\nFor a compound shape, identify every outside boundary segment and add each one once. If a side is missing, use the fact that opposite horizontal and vertical distances balance for a closed rectilinear shape.',
+['PERIMETER = sum of outside sides','Rectangle: 2 × (L + W)','Square: 4 × side','Boundary length ≠ area'],
+'Draw a rectangle 8 cm by 5 cm, label all four sides and calculate its perimeter. Then measure a small book and estimate the length of ribbon needed to go around its cover.',
+[
+g10Q('Find the perimeter of a square with side 9 cm.',['18 cm','36 cm','81 cm'],1,'Perimeter = 4 × 9 = 36 cm.'),
+g10Q('A rectangle is 12 m long and 7 m wide. Find its perimeter.',['19 m','38 m','84 m'],1,'2 × (12 + 7) = 38 m.'),
+g10Q('Which unit is suitable for the perimeter of a classroom?',['m','m²','kg'],0,'Perimeter is a length, so use a linear unit such as metres.'),
+g10Q('A triangle has sides 5 cm, 6 cm and 8 cm. Find its perimeter.',['19 cm','18 cm','20 cm'],0,'5 + 6 + 8 = 19 cm.'),
+g10Q('A rectangular field has perimeter 50 m and length 15 m. Find its width.',['10 m','20 m','5 m'],0,'50 = 2(15 + W), so 25 = 15 + W and W = 10 m.')
+])];
+grade10Lessons.g10_science=[
+g10Lesson('1. Chemical Basis of Life','Identify the main chemical substances in living organisms and explain their functions.',
+'Living organisms are made of chemical substances. Water is essential because it acts as a solvent, transports materials, takes part in chemical reactions and helps regulate temperature. The main organic compounds studied in this unit are carbohydrates, proteins and lipids. Minerals and vitamins are also required in small quantities for healthy functioning.\\n\\nCarbohydrates are an important source of energy. Simple sugars such as glucose can be used in cellular respiration. Starch is a storage carbohydrate in plants, while glycogen is a storage carbohydrate in animals. Proteins are made of amino acids and are needed for growth, repair and the formation of enzymes and some hormones. Lipids include fats and oils; they store energy, provide insulation and form important parts of cell membranes.\\n\\nA balanced diet contains suitable amounts of carbohydrates, proteins, lipids, vitamins, minerals, fibre and water. No single food supplies everything the body needs. Food tests can help identify nutrients: iodine solution tests for starch (blue-black colour), and the Biuret test detects proteins (purple/lilac colour). A positive test must be compared with a suitable control and handled safely.',
+['Living matter','Water + minerals','Carbohydrates → energy','Proteins → growth & repair','Lipids → energy store & membranes'],
+'Prepare a table of three foods eaten at home. Identify likely sources of carbohydrate, protein and lipid in each meal. Under teacher supervision, observe a starch test using iodine solution.',
+[
+g10Q('Which nutrient is the main immediate energy source in the diet?',['Carbohydrates','Vitamins','Minerals'],0,'Carbohydrates such as glucose are commonly used in respiration to release energy.'),
+g10Q('What is the basic building unit of proteins?',['Fatty acids','Amino acids','Glucose units'],1,'Proteins are polymers made from amino acid units.'),
+g10Q('What colour indicates a positive iodine test for starch?',['Blue-black','Bright red','Colourless'],0,'Iodine changes from brown/yellow to blue-black when starch is present.'),
+g10Q('Which substance helps transport dissolved materials in organisms?',['Water','Starch','Cellulose only'],0,'Water is an effective solvent and transport medium.'),
+g10Q('Which nutrient is especially important for growth and tissue repair?',['Protein','Salt only','Water only'],0,'Proteins provide amino acids used to build and repair tissues.')
+])];
+grade10Lessons.g10_sinhala=[
+g10Lesson('1. අතීතයෙන් කථාවක්','අතීත අත්දැකීම් හා සිදුවීම් ඇසුරින් කථනය, කියවීම සහ ලිවීම දියුණු කරගනිමු.',
+'කථාවක් යනු සිදුවීම්, චරිත, පසුබිම සහ අදහසක් එකට ගොඩනැගෙන භාෂා නිර්මාණයකි. අතීත සිදුවීමක් ඇසුරින් කථාවක් කියවීමේදී සිදුවීම් සිදු වූ අනුපිළිවෙළ, චරිතවල හැසිරීම, පරිසර විස්තර සහ කථකයාගේ අදහස හඳුනාගත යුතුය.\\n\\nකථාවක සාමාන්‍යයෙන් ආරම්භය, සිදුවීම් වර්ධනය, ගැටුම හෝ හැරවුම් ලක්ෂ්‍යය සහ අවසානය දක්නට ලැබේ. කථාවේ තේමාව යනු එයින් ඉදිරිපත් කරන මූලික අදහසයි. චරිත විශ්ලේෂණයේදී චරිතය කියන දේ පමණක් නොව කරන ක්‍රියා, තීරණ සහ අනෙක් චරිත සමඟ ඇති සම්බන්ධතා ද සලකා බලන්න.\\n\\nකථාවක් සාරාංශ කරන විට අනවශ්‍ය විස්තර ඉවත් කර ප්‍රධාන සිදුවීම් තමන්ගේ වචනවලින් ලියන්න. උපුටාගත් වාක්‍ය හා තමන්ගේ අදහස් පැහැදිලිව වෙන්කරන්න. නිවැරදි අක්ෂර වින්‍යාසය, විරාම ලකුණු සහ වාක්‍ය ගැළපීම භාවිත කිරීමෙන් ලිවීමේ ගුණාත්මකභාවය වැඩි වේ.',
+['කථාව','ආරම්භය → වර්ධනය → හැරවුම → අවසානය','චරිත • පසුබිම • තේමාව','සාරාංශය = ප්‍රධාන අදහස්'],
+'ඔබේ වැඩිහිටියෙකුගෙන් අතීතයේ සිදු වූ සිදුවීමක් අසා වචන 120ක කෙටි කථාවක් ලියන්න. එහි ආරම්භය, ප්‍රධාන සිදුවීම සහ අවසානය වෙන වෙනම සලකුණු කරන්න.',
+[
+g10Q('කථාවක මූලික අදහස හඳුන්වන්නේ කුමක් ලෙසද?',['තේමාව','විරාමය','අක්ෂරය'],0,'කථාවෙන් ඉදිරිපත් කරන ප්‍රධාන අදහස තේමාවයි.'),
+g10Q('සාරාංශයක් ලිවීමේදී කළ යුත්තේ කුමක්ද?',['සියලු වාක්‍ය පිටපත් කිරීම','ප්‍රධාන අදහස් කෙටියෙන් දැක්වීම','නව චරිත එකතු කිරීම'],1,'සාරාංශය මුල් පාඨයේ ප්‍රධාන කරුණු පමණක් කෙටියෙන් ඉදිරිපත් කරයි.'),
+g10Q('කථාවේ සිදුවීම් සිදුවන ස්ථානය හා කාලය හඳුන්වන්නේ කුමක්ද?',['පසුබිම','තේමාව','අවසානය'],0,'පසුබිමෙන් කථාවේ ස්ථානය සහ කාලය පැහැදිලි වේ.'),
+g10Q('චරිතයක් හඳුනාගැනීමට වඩාත් සුදුසු සාක්ෂිය කුමක්ද?',['එහි නම පමණක්','එහි ක්‍රියා සහ තීරණ','පිටු ගණන'],1,'චරිතයේ ක්‍රියා සහ තීරණ එහි ගති ලක්ෂණ හෙළි කරයි.'),
+g10Q('ලිවීමේදී වාක්‍ය අවසානයේ යොදන ලකුණ කුමක්ද?',['පූර්ණ විරාමය','කොමාව පමණක්','උද්ධෘත ලකුණ'],0,'සාමාන්‍ය ප්‍රකාශ වාක්‍යයක් අවසානයේ පූර්ණ විරාමය යොදයි.')
+])];
+grade10Lessons.g10_english=[
+g10Lesson('1. People','Describe people, relationships, personal qualities and everyday experiences.',
+'People are described by their appearance, personality, abilities, interests and actions. When describing a person, use respectful and accurate language. Adjectives such as kind, patient, honest, confident, helpful and creative describe qualities. Avoid judging people only by appearance.\\n\\nUse the present simple to describe habits and facts: “She helps her neighbours.” Use the present continuous for an action happening now: “He is speaking to his teacher.” Use subject pronouns (I, you, he, she, it, we, they) to avoid repeating names. Possessive adjectives (my, your, his, her, its, our, their) show belonging.\\n\\nA short personal description can follow this order: name and relationship; relevant qualities and interests; one example that shows the person’s qualities. Example: “My aunt is patient and hardworking. She runs a small shop. She listens carefully to customers and helps them choose what they need.” Check subject–verb agreement: “He works”, but “They work”.',
+['PERSON DESCRIPTION','Who? → Qualities → Interests','Example / evidence','Present simple: She helps.','Present continuous: She is helping.'],
+'Write 80–100 words describing a person you admire. Include at least four adjectives and two examples of the person’s actions.',
+[
+g10Q('Choose the correct sentence.',['She help her friends.','She helps her friends.','She helping her friends.'],1,'With he/she/it in the present simple, add -s or -es to the main verb.'),
+g10Q('Which word describes a positive personal quality?',['Honest','Window','Quickly'],0,'Honest is an adjective describing a person’s quality.'),
+g10Q('Choose the correct present continuous form.',['They play now.','They are playing now.','They plays now.'],1,'Present continuous = am/is/are + verb-ing.'),
+g10Q('Which is a possessive adjective?',['Their','Them','They'],0,'Their shows that something belongs to them.'),
+g10Q('Which sentence uses a pronoun correctly?',['Nimal is kind. He helps others.','Nimal is kind. Him helps others.','Nimal is kind. His helps others.'],0,'He is the subject pronoun used for Nimal.')
+])];
+grade10Lessons.g10_history=[
+g10Lesson('1. Sources for Studying History','Classify literary and archaeological sources and explain how historians use evidence.',
+'History is the systematic study of the human past. Historians cannot observe most past events directly, so they examine sources and compare evidence. A historical source is anything that provides information about the past. Sources must be evaluated for reliability, date, purpose, author and context.\\n\\nLiterary sources include written records such as chronicles, inscriptions transcribed in books, letters, reports, religious texts, poetry and other documents. Local literary sources were produced in Sri Lanka; foreign literary sources were written by visitors or observers from other countries. Examples include the Mahawamsa and accounts written by foreign travellers.\\n\\nArchaeological sources are physical remains such as buildings, ruins, tools, pottery, coins, human remains and inscriptions. They can reveal technology, trade, settlement patterns, beliefs and daily life. For example, coins can provide evidence about rulers, economic activity and external trade. An inscription may provide names, donations, dates or administrative details.\\n\\nA careful historian does not rely on one source alone. Compare independent sources, consider why they were created and distinguish evidence from interpretation. Protect archaeological sites and objects because damage can destroy information that cannot be replaced.',
+['HISTORICAL SOURCES','Literary sources → chronicles, letters, texts','Archaeological sources → coins, ruins, tools','Compare evidence → interpret the past'],
+'Create a two-column table of five sources found in a museum, library or local area. Classify each as literary or archaeological and write what information it may provide.',
+[
+g10Q('Which is a literary source?',['A chronicle','A stone tool','A coin'],0,'A chronicle is a written record and therefore a literary source.'),
+g10Q('Which is an archaeological source?',['A pottery fragment','A modern novel','A newspaper editorial'],0,'A pottery fragment is a physical remain from the past.'),
+g10Q('Why should historians compare more than one source?',['To check evidence and reduce bias','To make the story longer','To avoid dates'],0,'Comparing sources helps test reliability and identify different perspectives.'),
+g10Q('What can ancient coins help historians study?',['Trade and rulers','Only rainfall','Modern traffic'],0,'Coins can provide evidence about rulers, economy and trade.'),
+g10Q('What should be done to archaeological sites?',['Protect and preserve them','Remove objects without records','Damage old structures'],0,'Preservation protects evidence for present and future study.')
+])];
+grade10Lessons.g10_buddhism=[
+g10Lesson('1. The Bodhisattva Siddhartha Who Overcame Challenges','Understand the qualities shown by Prince Siddhartha while facing challenges.',
+'Prince Siddhartha’s life before enlightenment is presented as an example of courage, wisdom, compassion and determination. He encountered the realities of ageing, illness and death and reflected deeply on the nature of human suffering. Rather than ignoring these experiences, he sought a lasting way to understand and overcome suffering.\\n\\nHis renunciation was a deliberate decision to leave palace life and search for truth. The search involved hardship, disciplined effort and careful reflection. The lesson encourages students to face difficulties with patience, self-control and wise judgement rather than anger or discouragement.\\n\\nImportant qualities to identify include compassion towards living beings, determination to pursue a meaningful goal, patience during difficulty, willingness to learn and the ability to reflect before acting. These qualities can be practised in daily life through kindness, responsible choices, respect for parents and teachers, and perseverance in study.',
+['Life in the palace','Encounter with ageing, illness and death','Renunciation → search for truth','Qualities: wisdom • courage • compassion • effort'],
+'Choose one challenge faced by a student today. Write how patience, wise thinking and determination can help overcome it, giving one practical example.',
+[
+g10Q('What motivated Siddhartha to seek a solution to suffering?',['Seeing the realities of life','Desire for luxury','A wish to rule a kingdom'],0,'Seeing ageing, illness and death led him to reflect on suffering.'),
+g10Q('Which quality means continuing a worthy effort despite difficulty?',['Determination','Carelessness','Pride'],0,'Determination is firm effort towards a goal.'),
+g10Q('Which action best shows compassion?',['Helping someone in difficulty','Mocking a classmate','Ignoring an injured animal'],0,'Compassion means caring about the suffering of others and acting kindly.'),
+g10Q('What is renunciation in this lesson?',['Leaving palace life to seek truth','Winning a battle','Collecting wealth'],0,'Siddhartha left palace life to pursue the understanding of suffering.'),
+g10Q('Which practice helps a student apply the lesson?',['Reflect before acting','Blame others immediately','Give up after one failure'],0,'Wise reflection and perseverance help students respond constructively.')
+])];
+grade10Lessons.g10_ict=[
+g10Lesson('1. Information and Communication Technology','Explain ICT and identify how information is collected, processed, stored and communicated.',
+'Information and Communication Technology (ICT) refers to the technologies used to collect, process, store, retrieve and communicate information. It includes computers, mobile devices, networks, software and communication services. Data are raw facts; information is data that has been processed and organised so that it is meaningful to a user.\\n\\nA basic information system can be represented as Input → Processing → Output, with storage used to keep data and information for later use. For example, a school attendance system receives student details (input), checks and calculates attendance (processing), displays a report (output) and saves records (storage).\\n\\nICT is used in education, health, banking, transport, agriculture, business and public services. Benefits include faster communication, easier access to information, improved record keeping and support for decision-making. Responsible use is essential: protect passwords, respect privacy, check information before sharing, avoid suspicious links and use digital devices safely.\\n\\nA computer system combines hardware (physical parts), software (programs and instructions), data, people and procedures. Hardware alone cannot perform useful tasks without suitable software and instructions.',
+['DATA → PROCESSING → INFORMATION','INPUT → PROCESS → OUTPUT','STORAGE keeps records','ICT = devices + software + networks + people'],
+'Draw an input–process–output diagram for a school library system. Label what information is entered, what processing occurs and what report is produced.',
+[
+g10Q('What is data?',['Raw facts','Always a finished report','Only computer hardware'],0,'Data are raw facts that can be processed into meaningful information.'),
+g10Q('Which sequence represents a basic information process?',['Input → Processing → Output','Output → Input → Delete','Storage → Keyboard → Screen'],0,'Information systems receive input, process it and produce output.'),
+g10Q('Which is an example of hardware?',['Keyboard','Word processor','Operating system'],0,'A keyboard is a physical component of a computer.'),
+g10Q('Which action improves online safety?',['Use strong passwords','Share passwords publicly','Open every unknown link'],0,'Strong, unique passwords help protect accounts.'),
+g10Q('What is information?',['Processed data with meaning','Random unorganised facts only','A computer cable'],0,'Information is data processed and organised to be useful.')
+])];
+grade10Lessons.g10_commerce=[
+g10Lesson('1. Background of Business','Explain business, identify its basic activities and recognise the needs of stakeholders.',
+'A business is an organised economic activity that produces or provides goods and services to satisfy human needs and wants. Businesses may be small or large, privately owned or publicly owned, and may operate in manufacturing, trade or services. Examples include a bakery, a grocery shop, a bank and a transport service.\\n\\nNeeds are things essential for living, such as food, clothing and shelter. Wants are things people would like to have but can live without. Because resources are limited, individuals and businesses must make choices. A business uses resources such as land, labour, capital and entrepreneurship to provide goods or services.\\n\\nStakeholders are people or groups affected by a business. Owners invest resources and expect a return; employees contribute work and expect fair wages and safe conditions; customers expect quality and fair prices; suppliers provide inputs; government collects taxes and sets rules; the community expects responsible conduct and care for the environment.\\n\\nA successful business aims to satisfy customers while managing costs, earning income, meeting legal responsibilities and considering its impact on society. Profit is important for survival and growth, but ethical behaviour and customer trust are also essential.',
+['BUSINESS','Resources → Goods / Services → Customers','Stakeholders: owners • workers • customers','Suppliers • government • community'],
+'Choose a small business in your area. List its goods or services, three resources it uses and at least four stakeholders with their expectations.',
+[
+g10Q('What is the main purpose of a business?',['To satisfy needs and wants through goods or services','To waste resources','To avoid customers'],0,'Businesses provide goods or services to satisfy customer needs and wants.'),
+g10Q('Which is a basic human need?',['Food','A luxury watch','A video game console'],0,'Food is essential for living and is a basic need.'),
+g10Q('Who is a stakeholder of a business?',['Customer','Only the shop sign','A stranger with no connection'],0,'Customers are affected by and interact with a business.'),
+g10Q('Which is an example of a service business?',['A bank','A rice field producing paddy only','A factory making chairs'],0,'A bank provides financial services.'),
+g10Q('What is entrepreneurship?',['Organising resources and taking initiative to start or develop a business','Buying goods only','Avoiding decisions'],0,'Entrepreneurs identify opportunities, organise resources and take calculated risks.')
+])];
+grade10Lessons.g10_dancing=[
+g10Lesson('1. Creating Dance Through Observation of the Environment','Observe village dances and use their features to create a simple Rabana dance.',
+'Dance is a performing art that communicates ideas and feelings through purposeful body movements, rhythm, space and expression. In Grade 10, observation of the environment can provide ideas for dance creation. Village dances are connected with community life, seasonal events, rituals, work and celebrations. Their movements, formations, rhythms, costumes and musical patterns reflect local traditions.\\n\\nA Rabana dance uses the rabana, a traditional frame drum, as an important rhythmic element. Performers coordinate steps, hand movements and formations with the beat. When creating a short dance, first observe a suitable village-dance example, identify its characteristic movements and rhythmic pattern, then select a theme and arrange movements in a clear beginning, middle and ending.\\n\\nA dance composition should consider rhythm (the pattern of beats), tempo (speed), space (where movements happen), energy (quality or force of movement), levels (high, middle and low) and formations (how dancers are arranged). Respect the cultural context of traditional forms. Practise safely, warm up before movement and work cooperatively with group members.',
+['Observe village life and traditions','Identify rhythm + movement + formation','Create a short Rabana dance','Beginning → Development → Ending'],
+'In a group, observe a traditional village dance or a teacher-approved video. Record three movement features and one rhythmic feature. Create a short 8-count sequence inspired by the observation.',
+[
+g10Q('Which instrument is central to a Rabana dance?',['Rabana','Violin','Flute only'],0,'The rabana provides the characteristic rhythmic accompaniment.'),
+g10Q('What does tempo mean in dance?',['Speed of movement or music','Costume colour','Stage size'],0,'Tempo refers to how fast or slow the rhythm or movement is.'),
+g10Q('Why observe village dances before creating a dance?',['To understand traditional features and gain ideas','To copy without understanding','To avoid rhythm'],0,'Observation helps identify authentic movement, rhythm and cultural context.'),
+g10Q('What is a formation?',['The arrangement of dancers in space','The loudness of a drum','A costume material'],0,'Formation describes how performers are arranged, such as a line or circle.'),
+g10Q('What should dancers do before vigorous practice?',['Warm up','Skip all preparation','Practise on a slippery floor'],0,'A warm-up prepares the body and helps reduce injury risk.')
+])];
+
 const grade10Lessons={g10_math:[],g10_science:[],g10_sinhala:[],g10_english:[],g10_history:[],g10_buddhism:[],g10_ict:[],g10_commerce:[],g10_dancing:[]};
 const getLessonBank = () => grade === 5 ? grade5Lessons : (grade === 7 ? grade7Lessons : (grade===10?grade10Lessons:lessons));
 
