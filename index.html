@@ -899,4 +899,4 @@ $('installApp').onclick=async()=>{if(!installPrompt){$('installApp').textContent
 window.addEventListener('appinstalled',()=>{$('installApp').hidden=true});
 document.querySelectorAll('[data-grade]').forEach(b=>b.classList.toggle('active',Number(b.dataset.grade)===grade));renderSubjects();updateProgress();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+</script><script src="./grade6-completion.js"></script></body></html>
