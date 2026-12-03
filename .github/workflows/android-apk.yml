@@ -9,6 +9,7 @@ on:
       - 'manifest.json'
       - 'icon.svg'
       - 'sw.js'
+      - 'grade6-subject-expansion.js'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-apk.yml'
@@ -36,7 +37,7 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html manifest.json icon.svg sw.js practice-bank.js grade6-completion.js grade6-units.js phonics.js grade6-term-review.js www/
+          cp index.html manifest.json icon.svg sw.js practice-bank.js grade6-completion.js grade6-units.js phonics.js grade6-term-review.js grade6-subject-expansion.js www/
       - name: Generate Android project
         run: npx cap add android
       - name: Sync Android project
@@ -56,8 +57,8 @@ jobs:
       - name: Publish APK download for the main app
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: methul-v2.0.3
-          name: Methul Smart Learning v2.0.3
+          tag_name: methul-v2.0.4
+          name: Methul Smart Learning v2.0.4
           body: Android APK for Methul Smart Learning. Download app-debug.apk and install it on your Android device.
           files: android/app/build/outputs/apk/debug/app-debug.apk
           make_latest: true
