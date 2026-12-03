@@ -55,9 +55,9 @@ const subjects=[
 {id:'civics',name:'Civic Education',si:'පුරවැසි අධ්‍යාපනය',icon:'⚖️',lang:'en'},
 {id:'buddha',name:'Buddhism',si:'බුද්ධ ධර්මය',icon:'☸️',lang:'si'},
 {id:'music_east',name:'Eastern Music',si:'පෙරදිග සංගීතය',icon:'🎼',lang:'si'},
-{id:'geography',name:'භූගෝල විද්‍යාව',si:'භූගෝල විද්‍යාව',icon:'🌍',lang:'si',grades:[6]},
-{id:'pts',name:'ප්‍රායෝගික හා තාක්ෂණික කුසලතා',si:'ප්‍රායෝගික හා තාක්ෂණික කුසලතා',icon:'🛠️',lang:'si',grades:[6]},
-{id:'health',name:'සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය',si:'සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය',icon:'🏃',lang:'si',grades:[6]},
+{id:'geography',name:'Geography',si:'භූගෝල විද්‍යාව',icon:'🌍',lang:'si'},
+{id:'pts',name:'Practical & Technical Skills',si:'ප්‍රායෝගික හා තාක්ෂණික කුසලතා',icon:'🛠️',lang:'si'},
+{id:'health',name:'Health & Physical Education',si:'සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය',icon:'🏃',lang:'si'},
 {id:'tamil2',name:'දෙවන භාෂාව (දෙමළ)',si:'දෙවන භාෂාව (දෙමළ)',icon:'🔠',lang:'ta',grades:[6]},
 ];
 const officialCourses={6:{math:313,science:328,sinhala:348,english:356,history:363,civics:367,buddha:370,geography:365,ict:384,pts:382,health:387,music_east:400,tamil2:362},7:{math:341,science:349,sinhala:368,english:383,history:399,civics:408,buddha:411,geography:403,ict:431,pts:428,health:440,music_east:453}};
@@ -619,6 +619,159 @@ for(const [subjectId,items] of Object.entries(grade6FurtherLessons)){
  lessons[subjectId].push(...items);
 }
 
+
+/* Grade 7: first-unit lessons aligned to the published e-Thaksalawa course sequence where available. */
+const grade7Question=(q,a,correct,explain)=>({q,a,correct,explain});
+const grade7FirstLesson=(title,desc,body,diagram,activity,practiceQuestions)=>({
+ title,desc,body,diagram,activity,practiceQuestions,
+ q:practiceQuestions[0].q,a:practiceQuestions[0].a,correct:practiceQuestions[0].correct,explain:practiceQuestions[0].explain
+});
+grade7Lessons.math[0]=grade7FirstLesson(
+ '1. Symmetry','Identify line symmetry and complete simple symmetrical shapes.',
+ 'A shape has line symmetry when one half is the mirror image of the other half. The line that divides the shape into matching halves is called the line of symmetry. If we fold a symmetrical shape along this line, the two parts match exactly. A square has four lines of symmetry, a rectangle (not a square) has two, and an ordinary scalene triangle has none.\n\nTo test symmetry, imagine folding the shape along a straight line. If every point on one side matches a point on the other side at the same distance from the fold, the line is a line of symmetry. A shape may have one, more than one, or no line of symmetry.\n\nExample: The capital letter A has a vertical line of symmetry in many standard block fonts. The letter F does not.',
+ ['Shape','Fold / mirror line','Two matching halves'],
+ 'Draw a square, rectangle and an isosceles triangle. Use a ruler to draw every line of symmetry you can find. Check each one by folding a paper copy.',
+ [
+ grade7Question('What is a line of symmetry?',['A line that divides a shape into matching mirror halves','A line that makes a shape longer','Any line drawn outside a shape'],0,'A line of symmetry divides a shape into two matching mirror-image parts.'),
+ grade7Question('How many lines of symmetry does a square have?',['2','4','6'],1,'A square has four: vertical, horizontal and two diagonal lines.'),
+ grade7Question('How many lines of symmetry does a non-square rectangle have?',['1','2','4'],1,'A rectangle has a vertical and a horizontal line through its centre.'),
+ grade7Question('Which shape has exactly three lines of symmetry?',['Equilateral triangle','Scalene triangle','Ordinary rectangle'],0,'An equilateral triangle has three lines, each from a vertex to the midpoint of the opposite side.'),
+ grade7Question('A paper butterfly is folded exactly down its body and both wings match. What does this show?',['Rotational speed','Line symmetry','Perimeter'],1,'The fold is a line of symmetry because the wings match as mirror images.')
+ ]);
+grade7Lessons.science[0]=grade7FirstLesson(
+ '1. Plant Diversity','Recognise the variety of plants and group plants using observable features.',
+ 'Plants are living organisms and show great diversity in size, shape, structure and habitat. Some are tiny, while others are large trees. We can group plants by visible features such as whether they have flowers, seeds, stems, roots and leaves.\n\nFlowering plants produce flowers and usually form seeds. Non-flowering plants do not produce flowers; examples include mosses and ferns. Some plants grow on land, while others live in water. Cactus plants are adapted to dry places, while water lilies are adapted to ponds.\n\nRoots usually anchor a plant and absorb water and minerals. Stems support the plant and transport materials. Leaves help many plants make food using sunlight, water and carbon dioxide. Never taste an unknown plant; some may be poisonous.',
+ ['Plant diversity','Flowering plants • Non-flowering plants','Different habitats'],
+ 'Observe three different plants near your home or school. Draw them and record leaf shape, stem type, habitat and whether flowers or seeds are visible. Do not damage the plants.',
+ [
+ grade7Question('Which feature is commonly used to group plants?',['Leaf and flower features','The sound they make','Their ability to walk'],0,'Observable structures such as leaves, flowers and seeds help us compare plants.'),
+ grade7Question('Which is a non-flowering plant?',['Fern','Hibiscus','Sunflower'],0,'Ferns reproduce by spores and do not produce flowers.'),
+ grade7Question('What is one main function of roots?',['Absorb water and minerals','Make seeds','Attract insects with colour'],0,'Roots anchor the plant and absorb water and minerals from the soil.'),
+ grade7Question('Which plant is commonly adapted to dry conditions?',['Cactus','Water lily','Rice plant'],0,'A cactus has adaptations that help it reduce water loss in dry habitats.'),
+ grade7Question('Why should an unknown plant not be tasted?',['It may be poisonous or harmful','All plants taste sweet','It will always improve health'],0,'Some plants contain harmful substances, so unknown plants must not be tasted.')
+ ]);
+grade7Lessons.english[0]=grade7FirstLesson(
+ '1. Introducing Ourselves and Daily Life','Use simple English to introduce yourself and describe everyday routines.',
+ 'We use simple sentences to share information about ourselves and our daily lives. A sentence begins with a capital letter and ends with a full stop, question mark or exclamation mark.\n\nUseful patterns: “My name is …”; “I live in …”; “I go to school …”; “I usually wake up at …”. Use “I am” to describe yourself and “I have” to talk about things you own or people in your family.\n\nFor routines, use the simple present tense: “I get up at six.” “She walks to school.” With he, she and it, most verbs take -s or -es: play → plays, watch → watches. Ask questions politely: “What is your name?” and “Where do you live?”',
+ ['Introduce yourself','Name • Home • School • Daily routine','Ask and answer'],
+ 'Write five sentences introducing yourself. Then ask a partner two polite questions and write the answers.',
+ [
+ grade7Question('Choose the correct sentence.',['My name are Nimal.','My name is Nimal.','My name be Nimal.'],1,'“My name is …” is the correct pattern.'),
+ grade7Question('Complete: She _____ to school every day.',['go','goes','going'],1,'With “she” in the simple present, use “goes”.'),
+ grade7Question('Which is a polite question?',['Where you live?','Where do you live?','Where living you?'],1,'“Where do you live?” is the correct question form.'),
+ grade7Question('Which punctuation mark ends a question?',['Full stop','Question mark','Comma'],1,'A question ends with a question mark.'),
+ grade7Question('Choose the correct capitalisation.',['i live in Kandy.','I live in Kandy.','I Live in kandy.'],1,'The pronoun I and the place name Kandy begin with capital letters.')
+ ]);
+grade7Lessons.sinhala[0]=grade7FirstLesson(
+ '1. භාෂාව, පද හා වාක්‍ය','නිවැරදි පද තෝරා අර්ථවත් වාක්‍ය ගොඩනගමු.',
+ 'භාෂාව යනු අදහස්, හැඟීම් සහ තොරතුරු අන් අය සමඟ හුවමාරු කරගැනීමට භාවිත කරන සන්නිවේදන ක්‍රමයකි. කථනය, ලිවීම, කියවීම සහ සවන්දීම භාෂා භාවිතයේ ප්‍රධාන කුසලතා වේ.\n\nඅර්ථයක් දක්වන පද එකතු වී වාක්‍යයක් සෑදේ. වාක්‍යයක අදහස පැහැදිලි වීමට පද නිවැරදි අනුපිළිවෙළට යෙදිය යුතුය. උදාහරණය: “දරුවා පොත කියවයි.” මෙහි “දරුවා” සහ “පොත” නාම පද වන අතර “කියවයි” ක්‍රියා පදයයි.\n\nලිවීමේදී අකුරු නිවැරදිව යෙදීම, වචන අතර ඉඩ තැබීම සහ සුදුසු විරාම ලකුණු යෙදීම වැදගත්ය. කියවූ දේ තමන්ගේ වචනවලින් කෙටියෙන් පැවසීමෙන් අවබෝධය පරීක්ෂා කළ හැකිය.',
+ ['භාෂාව','පද','වාක්‍යය','අර්ථවත් අදහස'],
+ '“අපි පාසලේදී ඉගෙන ගනිමු.” යන වාක්‍යයේ නාම පද සහ ක්‍රියා පදය වෙන්කර ලියන්න. ඉන්පසු ඔබේ දෛනික ජීවිතය ගැන වාක්‍ය තුනක් ලියන්න.',
+ [
+ grade7Question('අදහස් හුවමාරු කරගැනීමට භාවිත කරන ක්‍රමය කුමක්ද?',['භාෂාව','සංඛ්‍යාව','වර්ණය'],0,'භාෂාවෙන් අදහස් හා තොරතුරු හුවමාරු කරගත හැකිය.'),
+ grade7Question('“ගස” යන පදය කුමන පද වර්ගයට අයත්ද?',['නාම පද','ක්‍රියා පද','නිපාත'],0,'ගස යනු වස්තුවක් නම් කරන නාම පදයකි.'),
+ grade7Question('“දුවයි” යන පදය කුමක්ද?',['නාම පද','ක්‍රියා පද','විශේෂණ පද'],1,'දුවයි යනු ක්‍රියාවක් දක්වන ක්‍රියා පදයකි.'),
+ grade7Question('වාක්‍යයක් අවසන් කිරීමට සාමාන්‍යයෙන් යොදන ලකුණ කුමක්ද?',['පූර්ණ විරාමය','කොමාව පමණක්','උද්ධෘත ලකුණ'],0,'සාමාන්‍ය ප්‍රකාශ වාක්‍යයක් අවසානයේ පූර්ණ විරාමය යොදයි.'),
+ grade7Question('නිවැරදි වාක්‍යය තෝරන්න.',['පොත කියවයි දරුවා.','දරුවා පොත කියවයි.','කියවයි දරුවා පොත.'],1,'මෙම වාක්‍යයේ පද අනුපිළිවෙළ අර්ථය පැහැදිලි කරයි.')
+ ]);
+grade7Lessons.history[0]=grade7FirstLesson(
+ '1. Lifestyle of Our Ancestors – අපේ මුතුන්මිත්තන්ගේ ජීවන රටාව','අතීත ජනතාවගේ ආහාර, නිවාස, ඇඳුම්, රැකියා හා සමාජ ජීවිතය හඳුනාගනිමු.',
+ 'අපේ මුතුන්මිත්තන්ගේ ජීවිතය ස්වභාවික පරිසරය හා සමීපව බැඳී තිබුණි. ඔවුහු ගොවිතැන, සත්ත්ව පාලනය, දඩයම් කිරීම, මසුන් ඇල්ලීම සහ විවිධ හස්ත කර්මාන්තවල නිරත වූහ. ගංගා හා වැව් ආශ්‍රිතව ජනාවාස ඇතිවීමෙන් ජලය සහ වගා බිම් ලබාගැනීම පහසු විය.\n\nනිවාස සෑදීමට අවට ලැබුණු මැටි, ලී, ගල්, කොළ සහ පිදුරු වැනි ද්‍රව්‍ය භාවිත කළහ. ආහාර ලෙස ධාන්‍ය, අල වර්ග, පලතුරු, එළවළු සහ සත්ත්ව ආහාර ලබාගත්හ. පවුල හා ගම මූලික සමාජ ඒකක වූ අතර වැඩ බෙදාගෙන සහයෝගයෙන් කටයුතු කළහ.\n\nඅතීත ජීවිතය ගැන දැනගැනීමට පුරාවිද්‍යාත්මක සාධක, පැරණි මෙවලම්, නිවාස අවශේෂ, කාසි, ශිලා ලේඛන සහ ලිඛිත මූලාශ්‍ර උපකාරී වේ. මූලාශ්‍රයකින් ලැබෙන තොරතුරු විමසා බලා සාධක සමඟ නිගමන ගත යුතුය.',
+ ['පරිසරය හා ජලය','කෘෂිකර්මාන්තය හා රැකියා','නිවාස හා ආහාර','ඓතිහාසික මූලාශ්‍ර'],
+ 'වැඩිහිටියෙකුගෙන් පැරණි ගමේ ජීවිතය ගැන තොරතුරු අසා, එදා සහ අද ජීවිතය අතර සමානකම් දෙකක් හා වෙනස්කම් දෙකක් වගුවක ලියන්න.',
+ [
+ grade7Question('අතීතයේ ජනාවාස බොහෝවිට ජල මූලාශ්‍ර අසල ඇතිවූයේ ඇයි?',['පානයට හා වගාවට ජලය අවශ්‍ය වූ නිසා','කඳු නැගීමට පමණක්','විදුලි බලය ලබාගැනීමට'],0,'ජලය පානයට, දෛනික කටයුතු සහ කෘෂිකර්මාන්තයට අත්‍යවශ්‍ය විය.'),
+ grade7Question('පැරණි නිවාස සෑදීමට භාවිත කළ හැකි ද්‍රව්‍යයක් කුමක්ද?',['මැටි හා ලී','ප්ලාස්ටික් තහඩු පමණක්','කෘත්‍රිම තන්තු පමණක්'],0,'මැටි, ලී, ගල්, කොළ සහ පිදුරු වැනි දේශීය ද්‍රව්‍ය භාවිත විය.'),
+ grade7Question('පැරණි කාසියක් අයත් වන්නේ කුමන මූලාශ්‍රයකටද?',['පුරාවිද්‍යාත්මක මූලාශ්‍ර','කාලගුණ වාර්තාව','නවීන ප්‍රචාරණය'],0,'පැරණි කාසි භෞතික සාධක ලෙස අතීතය හඳුනාගැනීමට උපකාරී වේ.'),
+ grade7Question('පැරණි ගම්මානවල ප්‍රධාන ජීවනෝපායක් වූයේ කුමක්ද?',['කෘෂිකර්මාන්තය','අභ්‍යවකාශ සංචාරය','ඩිජිටල් ක්‍රීඩා නිෂ්පාදනය'],0,'ගොවිතැන හා සත්ත්ව පාලනය බොහෝ ප්‍රජාවන්ගේ ජීවනෝපාය විය.'),
+ grade7Question('ඉතිහාසය අධ්‍යයනයේදී නිවැරදි ක්‍රියාව කුමක්ද?',['සාධක හා මූලාශ්‍ර පරීක්ෂා කිරීම','කල්පිත කතා පමණක් විශ්වාස කිරීම','සියලු තොරතුරු නොසොයා පිළිගැනීම'],0,'ඉතිහාස නිගමන සාධක සහ විශ්වාසදායක මූලාශ්‍ර මත පදනම් විය යුතුය.')
+ ]);
+grade7Lessons.geography[0]=grade7FirstLesson(
+ '1. The Planet Earth We Live – අප ජීවත් වන පෘථිවිය','පෘථිවියේ හැඩය, ගෝල, මහාද්වීප, සාගර සහ පිහිටීම් හඳුනාගනිමු.',
+ 'පෘථිවිය සූර්යයා වටා ගමන් කරන ග්‍රහලෝකයකි. එය පරිපූර්ණ ගෝලයක් නොව ධ්‍රැව දෙසින් මඳක් පැතලි වූ ගෝලාකාර හැඩයකින් යුක්තය. ගෝලයක් භාවිතයෙන් පෘථිවියේ සමස්ත හැඩය හා මහාද්වීපවල පිහිටීම අධ්‍යයනය කළ හැකිය.\n\nපෘථිවියේ විශාල භූමි කොටස් මහාද්වීප ලෙසත් විශාල ජල කොටස් සාගර ලෙසත් හැඳින්වේ. ප්‍රධාන මහාද්වීප හත ආසියාව, අප්‍රිකාව, යුරෝපය, උතුරු ඇමරිකාව, දකුණු ඇමරිකාව, ඕස්ට්‍රේලියාව සහ ඇන්ටාක්ටිකාවයි. ප්‍රධාන සාගර පහ පැසිෆික්, අත්ලාන්තික්, ඉන්දියානු, දකුණු සහ ආක්ටික් සාගර වේ.\n\nසමකය පෘථිවිය උතුරු හා දකුණු අර්ධගෝලවලට බෙදන මනඃකල්පිත රේඛාවකි. අක්ෂාංශ රේඛා සමකයට සමාන්තරව ඇඳෙන අතර දේශාංශ රේඛා උතුරු ධ්‍රැවය හා දකුණු ධ්‍රැවය සම්බන්ධ කරයි. මේවා ස්ථාන හඳුනාගැනීමට උපකාරී වේ.',
+ ['පෘථිවිය','මහාද්වීප 7','සාගර 5','සමකය • අක්ෂාංශ • දේශාංශ'],
+ 'ලෝක සිතියමක මහාද්වීප හත සහ සාගර පහ නම් කර වර්ණ දෙකකින් වෙන්කර දක්වන්න. ශ්‍රී ලංකාව පිහිටි මහාද්වීපය සලකුණු කරන්න.',
+ [
+ grade7Question('පෘථිවියේ සමස්ත හැඩය කුමක්ද?',['ගෝලාකාර','සමචතුරස්‍රාකාර','ත්‍රිකෝණාකාර'],0,'පෘථිවිය ධ්‍රැව දෙසින් මඳක් පැතලි වූ ගෝලාකාර ග්‍රහලෝකයකි.'),
+ grade7Question('ශ්‍රී ලංකාව පිහිටා ඇත්තේ කුමන මහාද්වීපයේද?',['ආසියාව','අප්‍රිකාව','යුරෝපය'],0,'ශ්‍රී ලංකාව දකුණු ආසියාවේ ඉන්දියානු සාගරයේ පිහිටි දූපතකි.'),
+ grade7Question('පෘථිවිය උතුරු හා දකුණු අර්ධගෝලවලට බෙදන්නේ කුමක්ද?',['සමකය','ග්‍රීනිච් මධ්‍ය රේඛාව','කර්කටක නිවර්තනය'],0,'සමකය උතුරු හා දකුණු අර්ධගෝල වෙන් කරයි.'),
+ grade7Question('ස්ථානයක උතුරු/දකුණු පිහිටීම දැක්වීමට භාවිත වන්නේ කුමක්ද?',['අක්ෂාංශ','දේශාංශ පමණක්','සිතියම් පරිමාණය'],0,'අක්ෂාංශ මඟින් සමකයට උතුරින් හෝ දකුණින් ඇති පිහිටීම දැක්වේ.'),
+ grade7Question('විශාල ජල කොටසක් හඳුන්වන්නේ කෙසේද?',['සාගරය','මහාද්වීපය','කඳු වැටිය'],0,'සාගර යනු පෘථිවියේ විශාල ජල ප්‍රදේශ වේ.')
+ ]);
+grade7Lessons.civics[0]=grade7FirstLesson(
+ '1. Our Family','Understand family relationships, roles, responsibilities and cooperation.',
+ 'A family is a group of people connected through relationships such as birth, marriage or adoption. Families may have different sizes and structures. Every family deserves respect. Family members support one another and share responsibilities according to their age and ability.\n\nResponsibilities may include caring for younger members, helping with household tasks, keeping shared spaces clean and speaking respectfully. Children can contribute by organising their school items, helping safely at home and listening to others.\n\nGood family relationships depend on love, trust, communication, fairness and cooperation. When a disagreement occurs, family members should listen calmly, explain their feelings respectfully and seek help from a trusted adult when necessary. Every child has a right to safety, care and education.',
+ ['Family members','Care • Respect • Shared duties','Communication and cooperation'],
+ 'Draw a simple family or household relationship chart. Write one responsibility you can safely perform and one way you can show respect to each member.',
+ [
+ grade7Question('Which is an important quality in a family?',['Respect and care','Bullying','Dishonesty'],0,'Respect and care help family members feel safe and valued.'),
+ grade7Question('Which is an age-appropriate responsibility for a student?',['Keeping school items organised','Repairing live electrical wiring','Using dangerous tools alone'],0,'Children can organise their belongings and help with safe tasks.'),
+ grade7Question('What should you do during a disagreement?',['Listen calmly and speak respectfully','Shout until others agree','Ignore everyone'],0,'Calm communication helps people understand one another.'),
+ grade7Question('Do all families have exactly the same structure?',['No, families may differ','Yes, every family is identical','Only one family type is valid'],0,'Families can have different sizes and structures and deserve equal respect.'),
+ grade7Question('Which is a basic right of every child?',['Safety and education','Being harmed','Being denied care'],0,'Children have rights to protection, care and education.')
+ ]);
+grade7Lessons.buddha[0]=grade7FirstLesson(
+ '1. තෙරුවන් සරණ හා බෞද්ධ ජීවිතය','බුද්ධ, ධම්ම, සංඝ යන තෙරුවන් හඳුනාගෙන ඒවායේ අර්ථය ජීවිතයට සම්බන්ධ කරමු.',
+ 'තෙරුවන් යනු බුද්ධ, ධම්ම සහ සංඝ යන උතුම් රත්න තුනයි. බුද්ධ යනු සම්මා සම්බුද්ධත්වයට පත් වූ බුදුන් වහන්සේය. ධම්ම යනු බුදුන් වහන්සේ දේශනා කළ සත්‍යය හා නිවන් මඟ පෙන්වන ඉගැන්වීමයි. සංඝ යනු ඒ ධර්ම මාර්ගය අනුගමනය කරන ආර්ය ශ්‍රාවක සංඝයා වහන්සේය.\n\nතෙරුවන් සරණ යාම යනු බුදුන් වහන්සේගේ ගුණ, ධර්මයේ මඟපෙන්වීම සහ සංඝයාගේ ආදර්ශය විශ්වාසයෙන් පිළිගෙන යහපත් ජීවිතයක් ගත කිරීමට උත්සාහ කිරීමයි. මෙය කරුණාව, මෛත්‍රිය, සත්‍යවාදී බව, ඉවසීම සහ අන් අයට උපකාර කිරීම වැනි ගුණාංග දියුණු කිරීමට මඟ පෙන්වයි.\n\nදෛනික ජීවිතයේදී දෙමාපියන්ට හා ගුරුවරුන්ට ගරු කිරීම, සතුන්ට හිංසා නොකිරීම, බොරු නොකීම සහ අන් අයගේ දේපළට ගරු කිරීම වැනි ක්‍රියාවලින් බෞද්ධ ගුණධර්ම පුරුදු කළ හැකිය.',
+ ['බුද්ධ','ධම්ම','සංඝ','කරුණාව • මෛත්‍රිය • සීලය'],
+ 'ඔබට දිනපතා කළ හැකි කරුණාවන්ත ක්‍රියා තුනක් ලියන්න. ඒවායින් එකක් අදම ක්‍රියාවට නංවා ඔබට දැනුණු දේ සටහන් කරන්න.',
+ [
+ grade7Question('තෙරුවන්ට අයත් නොවන්නේ කුමක්ද?',['බුද්ධ','ධම්ම','ගණිතය'],2,'තෙරුවන් වන්නේ බුද්ධ, ධම්ම සහ සංඝ යන තුනයි.'),
+ grade7Question('ධම්ම යන්නෙන් අදහස් කරන්නේ කුමක්ද?',['බුදුන් වහන්සේගේ ඉගැන්වීම','ගොඩනැගිල්ලක්','සංගීත භාණ්ඩයක්'],0,'ධම්ම යනු බුදුන් වහන්සේ දේශනා කළ සත්‍යය සහ මඟපෙන්වීමයි.'),
+ grade7Question('මෛත්‍රිය පෙන්වන ක්‍රියාව කුමක්ද?',['අන් අයට කරුණාවෙන් සැලකීම','අන් අයට හිංසා කිරීම','අන් අයගේ දේපළ විනාශ කිරීම'],0,'මෛත්‍රිය යනු සියලු සත්ත්වයන්ට හිතකර සිතක් පැවැත්වීමයි.'),
+ grade7Question('සංඝ යන්නෙන් අදහස් කරන්නේ කුමක්ද?',['ආර්ය ශ්‍රාවක සංඝයා','වෙළඳපොළ','ගංගාව'],0,'සංඝ රත්නය තෙරුවන්ගෙන් එකකි.'),
+ grade7Question('බෞද්ධ ගුණධර්මයක් වන්නේ කුමක්ද?',['සත්‍යවාදී බව','වෛරය','අන් අය රැවටීම'],0,'සත්‍යවාදී බව යහපත් හැසිරීමක් ලෙස බෞද්ධ ඉගැන්වීම්වල අගය කරයි.')
+ ]);
+grade7Lessons.ict[0]=grade7FirstLesson(
+ '1. Central Processing Unit (CPU)','Identify the CPU and explain its main role and basic components.',
+ 'The Central Processing Unit (CPU) is often called the brain of a computer because it processes instructions and controls many operations. It works with memory and other devices to carry out tasks. The CPU does not work alone: input devices provide data, memory stores information temporarily or permanently, and output devices present results.\n\nThe Control Unit (CU) directs and coordinates operations. The Arithmetic Logic Unit (ALU) performs arithmetic operations such as addition and comparisons such as greater than or equal to. Registers are very small, fast storage locations inside the CPU that hold data and instructions while processing.\n\nA simple processing cycle is: fetch an instruction from memory, decode what it means, and execute it. This is called the fetch–decode–execute cycle. The CPU communicates with other components through electronic pathways called buses.',
+ ['Input → Memory','CPU: Control Unit + ALU + Registers','Output'],
+ 'Make a labelled block diagram showing Input, Memory, CPU and Output. Add one example of a task, such as calculating 12 + 8, and describe how the CPU helps process it.',
+ [
+ grade7Question('What is the main role of the CPU?',['Process instructions and control operations','Print paper','Display pictures only'],0,'The CPU processes instructions and coordinates computer operations.'),
+ grade7Question('Which CPU component performs arithmetic calculations?',['ALU','Control Unit','Monitor'],0,'The Arithmetic Logic Unit performs calculations and logical comparisons.'),
+ grade7Question('What does the Control Unit do?',['Directs and coordinates operations','Stores printed pages','Captures sound'],0,'The Control Unit manages the flow of instructions and data.'),
+ grade7Question('Which sequence describes the instruction cycle?',['Fetch, decode, execute','Print, fold, store','Type, paint, erase'],0,'The CPU fetches an instruction, decodes it and executes it.'),
+ grade7Question('Which is an output device?',['Monitor','Keyboard','Mouse'],0,'A monitor presents processed information to the user.')
+ ]);
+grade7Lessons.pts[0]=grade7FirstLesson(
+ '1. සැලසුම් කිරීම හා නිර්මාණ ක්‍රියාවලිය','ගැටලුවක් හඳුනාගෙන ආරක්ෂිතව සැලසුමක් සකස් කර නිර්මාණයක් පරීක්ෂා කරමු.',
+ 'ප්‍රායෝගික හා තාක්ෂණික කාර්යයකදී අවශ්‍යතාවක් හෝ ගැටලුවක් හඳුනාගෙන එයට ගැළපෙන විසඳුමක් සැලසුම් කරයි. මුලින් ගැටලුව පැහැදිලිව ලියන්න. පසුව අදහස් කිහිපයක් සලකා බලා සුදුසුම අදහස තෝරන්න.\n\nසැලසුමක රූප සටහනක් අඳින්න. අවශ්‍ය ද්‍රව්‍ය, උපකරණ, මිනුම්, කාලය සහ වියදම ලැයිස්තුගත කරන්න. වැඩ ආරම්භ කිරීමට පෙර ආරක්ෂක අවදානම් හඳුනාගෙන ගුරුවරයාගේ හෝ වැඩිහිටියෙකුගේ උපදෙස් ලබාගන්න.\n\nනිර්මාණය සකස් කළ පසු එය පරීක්ෂා කර අඩුපාඩු සටහන් කරන්න. අවශ්‍ය නම් සැලසුම සංශෝධනය කර නැවත පරීක්ෂා කරන්න. නැවත භාවිත කළ හැකි ද්‍රව්‍ය තෝරාගැනීමෙන් අපද්‍රව්‍ය අඩු කළ හැකිය.',
+ ['ගැටලුව හඳුනාගැනීම','අදහස් හා සැලසුම','ද්‍රව්‍ය හා ආරක්ෂාව','නිර්මාණය → පරීක්ෂාව → වැඩිදියුණු කිරීම'],
+ 'කඩදාසි භාවිතයෙන් පොත් සලකුණක් නිර්මාණය කිරීමට සැලසුමක් අඳින්න. අවශ්‍ය ද්‍රව්‍ය ලැයිස්තුගත කර, නිර්මාණය අවසානයේ එය ප්‍රයෝජනවත්දැයි පරීක්ෂා කරන්න.',
+ [
+ grade7Question('නිර්මාණ කාර්යයක පළමු පියවර කුමක්ද?',['ගැටලුව හෝ අවශ්‍යතාව හඳුනාගැනීම','අහඹුවෙන් ද්‍රව්‍ය කපා දැමීම','නිර්මාණය ඉවත දැමීම'],0,'ගැටලුව හඳුනාගැනීමෙන් සුදුසු විසඳුමක් සැලසුම් කළ හැකිය.'),
+ grade7Question('සැලසුම් රූප සටහනක් අඳින්නේ ඇයි?',['නිර්මාණයේ හැඩය හා කොටස් පෙර සැලසුම් කිරීමට','කාලය නාස්ති කිරීමට','උපකරණ සඟවා තැබීමට'],0,'රූප සටහන මඟින් වැඩ ආරම්භ කිරීමට පෙර කොටස් හා මිනුම් පැහැදිලි වේ.'),
+ grade7Question('තියුණු උපකරණ භාවිත කළ යුත්තේ කෙසේද?',['ආරක්ෂිතව සහ වැඩිහිටි/ගුරු උපදෙස් යටතේ','සෙල්ලම් කරමින්','අන් අයට විසි කරමින්'],0,'ආරක්ෂිත භාවිතය අනතුරු වළක්වයි.'),
+ grade7Question('නිර්මාණය අවසන් කළ පසු කළ යුත්තේ කුමක්ද?',['පරීක්ෂා කර අඩුපාඩු වැඩිදියුණු කිරීම','කිසිදා නොබලා තැබීම','උපකරණ බිම දමා යාම'],0,'පරීක්ෂාවෙන් නිර්මාණයේ ගුණාත්මකභාවය වැඩි කළ හැකිය.'),
+ grade7Question('පරිසර හිතකාමී තේරීමක් වන්නේ කුමක්ද?',['හැකි විට නැවත භාවිත කළ හැකි ද්‍රව්‍ය යොදාගැනීම','අවශ්‍ය නොවන ද්‍රව්‍ය වැඩිපුර නාස්ති කිරීම','කසළ විවෘතව පුළුස්සා දැමීම'],0,'නැවත භාවිතය අපද්‍රව්‍ය අඩු කිරීමට උපකාරී වේ.')
+ ]);
+grade7Lessons.health[0]=grade7FirstLesson(
+ '1. ශාරීරික යෝග්‍යතාව හා සෞඛ්‍ය සම්පන්න ජීවිතය','ශරීර සුවතාවේ අංග සහ දෛනික සෞඛ්‍ය පුරුදු හඳුනාගනිමු.',
+ 'ශාරීරික යෝග්‍යතාව යනු දෛනික කටයුතු වෙහෙස අඩුවෙන් ඉටුකර ගැනීමට සහ ක්‍රීඩා හා විනෝදාත්මක ක්‍රියාකාරකම්වලට සහභාගි වීමට ශරීරයට ඇති හැකියාවයි. ශක්තිය, ඉවසීම, නම්‍යශීලී බව, වේගය සහ සම්බන්ධීකරණය එහි වැදගත් අංග වේ.\n\nනිතිපතා ශාරීරික ක්‍රියාකාරකම්, සමබර ආහාර, ප්‍රමාණවත් ජලය, හොඳ නින්ද සහ පිරිසිදුකම සෞඛ්‍යය රැකගැනීමට උපකාරී වේ. ව්‍යායාමයට පෙර සැහැල්ලු උණුසුම් කිරීමක් (warm-up) සහ අවසානයේ සන්සුන් කිරීමක් (cool-down) කිරීම වැදගත්ය.\n\nක්‍රීඩා කරන විට සුදුසු ඇඳුම් හා සපත්තු භාවිත කරන්න. වේදනාවක්, කරකැවිල්ලක් හෝ අසනීප බවක් දැනේ නම් ක්‍රියාකාරකම නවතා ගුරුවරයෙකුට හෝ වැඩිහිටියෙකුට දැනුම් දෙන්න. සෑම කෙනෙකුගේම හැකියාව වෙනස් බැවින් තමන්ට ගැළපෙන මට්ටමින් ආරක්ෂිතව පුහුණු වන්න.',
+ ['ශක්තිය','ඉවසීම','නම්‍යශීලී බව','උණුසුම් කිරීම → ව්‍යායාම → සන්සුන් කිරීම'],
+ 'ඔබට ගැළපෙන ආරක්ෂිත ක්‍රියාකාරකම් තුනක් තෝරන්න. සතියේ දින තුනක ඒවා කළ බව සටහන් කරන්න. වේදනාවක් හෝ අසනීප බවක් ඇති විට නවතා වැඩිහිටියෙකුට දැනුම් දෙන්න.',
+ [
+ grade7Question('ශාරීරික යෝග්‍යතාවෙන් අදහස් කරන්නේ කුමක්ද?',['දෛනික කටයුතු හා ක්‍රියාකාරකම් හොඳින් ඉටුකිරීමේ ශාරීරික හැකියාව','පොත් කියවීම පමණක්','ආහාර ගැනීම පමණක්'],0,'ශාරීරික යෝග්‍යතාව දෛනික කටයුතු හා ක්‍රීඩා කිරීමට ශරීරයට ඇති හැකියාවයි.'),
+ grade7Question('ව්‍යායාමයට පෙර කළ යුත්තේ කුමක්ද?',['උණුසුම් කිරීම','වහාම උපරිම වේගයෙන් දිවීම','ජලය කිසිසේත් නොබීම'],0,'උණුසුම් කිරීමෙන් ශරීරය ක්‍රියාකාරකමට සූදානම් වේ.'),
+ grade7Question('ශරීරයේ ඉවසීම වැඩි කිරීමට උපකාරී වන්නේ කුමක්ද?',['නිතිපතා සුදුසු ශාරීරික පුහුණුව','දවස පුරා නොසෙල්වී සිටීම','නින්ද අත්හැරීම'],0,'නිතිපතා සහ සුදුසු පුහුණුවෙන් ඉවසීම දියුණු කළ හැකිය.'),
+ grade7Question('ව්‍යායාම කරන විට කරකැවිල්ලක් දැනුණොත් කළ යුත්තේ කුමක්ද?',['නවතා වැඩිහිටියෙකුට දැනුම් දීම','තවත් වේගයෙන් දිවීම','එය නොසලකා හැරීම'],0,'අසනීප ලක්ෂණ ඇති විට නවතා ආරක්ෂිත උපකාර ලබාගත යුතුය.'),
+ grade7Question('සෞඛ්‍ය සම්පන්න පුරුද්දක් වන්නේ කුමක්ද?',['ප්‍රමාණවත් නින්ද සහ සමබර ආහාර','නින්ද නොලැබීම','ජලය නොබීම'],0,'නින්ද, ආහාර සහ ජලය සෞඛ්‍යයට අත්‍යවශ්‍ය වේ.')
+ ]);
+grade7Lessons.music_east=[grade7FirstLesson(
+ '1. ස්වර හා සප්ත ස්වර','පෙරදිග සංගීතයේ මූලික ස්වර හත සහ ඒවායේ අනුපිළිවෙළ හඳුනාගනිමු.',
+ 'පෙරදිග සංගීතයේ මූලික ස්වර හත ස, රි, ග, ම, ප, ධ, නි ලෙස හඳුන්වයි. මේවා සප්ත ස්වර ලෙස හැඳින්වේ. ස්වර යනු නිශ්චිත උසකින් ඇසෙන සංගීත ශබ්දයකි. ස්වර නිවැරදි අනුපිළිවෙළින් ගායනා කිරීමෙන් සංගීතයේ මූලික පදනම පුහුණු කළ හැකිය.\n\nස්වර අභ්‍යාසයකදී හුස්ම පාලනය, පැහැදිලි උච්චාරණය සහ එකම ස්වර උස පවත්වාගැනීම වැදගත්ය. මුලින් සෙමින් “ස රි ග ම ප ධ නි” ගායනා කර පසුව ආපසු “නි ධ ප ම ග රි ස” ගායනා කරන්න. ඔබේ හඬට ගැළපෙන පහසු ස්වර පරාසයක පුහුණු වන්න.\n\nසංගීතය අසන විට ස්වර, තාලය සහ ලය වෙන වෙනම හඳුනාගැනීමට උත්සාහ කරන්න. ස්වර අභ්‍යාසය කෙටි වේලාවක් වුවද දිනපතා කිරීමෙන් හඬ පාලනය හා ස්වර හඳුනාගැනීම දියුණු වේ.',
+ ['ස','රි','ග','ම','ප','ධ','නි'],
+ 'ගුරුවරයාගේ හෝ සුදුසු සංගීත පටිගත කිරීමක සහායෙන් ස්වර හත ඉදිරියට හා ආපසු ගායනා කරන්න. ඔබට පහසු හඬ පරාසයක සෙමින් පුහුණු වන්න.',
+ [
+ grade7Question('පෙරදිග සංගීතයේ මූලික ස්වර ගණන කීයද?',['පහයි','හතයි','නවයයි'],1,'ස, රි, ග, ම, ප, ධ, නි යන ස්වර හත සප්ත ස්වර ලෙස හැඳින්වේ.'),
+ grade7Question('“ස” ට පසුව එන ස්වරය කුමක්ද?',['රි','ප','නි'],0,'සප්ත ස්වර අනුපිළිවෙළේ ස ට පසුව රි යෙදේ.'),
+ grade7Question('සප්ත ස්වර අනුපිළිවෙළේ අවසාන ස්වරය කුමක්ද?',['ම','නි','ග'],1,'ස, රි, ග, ම, ප, ධ, නි යන අනුපිළිවෙළේ අවසානය නි ය.'),
+ grade7Question('ස්වර පුහුණුවේදී වැදගත් වන්නේ කුමක්ද?',['පැහැදිලි හඬ හා හුස්ම පාලනය','හැකි තරම් කෑගැසීම','අනුපිළිවෙළ නොසලකා හැරීම'],0,'පැහැදිලි උච්චාරණය සහ හුස්ම පාලනය හොඳ ගායනයට උපකාරී වේ.'),
+ grade7Question('ස්වර අනුපිළිවෙළ ආපසු ගායනා කරන විට ආරම්භ වන්නේ කුමකින්ද?',['නි','ස','ග'],0,'ආපසු අනුපිළිවෙළ නි, ධ, ප, ම, ග, රි, ස ලෙස ගායනා කරයි.')
+ ])];
+/* Keep the selected Grade 7 dashboard to exactly these 12 subjects; Tamil second language remains Grade 6 only. */
+
 const getLessonBank = () => grade === 5 ? grade5Lessons : (grade === 7 ? grade7Lessons : lessons);
 
 const scholarshipPaper1=[
@@ -798,7 +951,7 @@ function selectFreshGradeSixPracticeSet(bank,subjectId,lesson,sourceIndex){
   return {...q,a:options.map(x=>x.value),correct:options.findIndex(x=>x.correct)};
  });
 }
-function openLesson(i){currentIndex=i;let l=currentLessons[i];const subjectId=l._subjectId||currentSubject;const sourceIndex=l._sourceIndex??i;currentSubject=subjectId;const practiceBank=buildLessonPractice(l,currentSubject);const practice=grade===6?selectFreshGradeSixPracticeSet(practiceBank,currentSubject,l,sourceIndex):shuffled(practiceBank);const subject=subjects.find(s=>s.id===currentSubject);const language=subject&&subject.lang==='si'?'si':'en';const diagramLabels=Array.isArray(l.diagram)&&l.diagram.length?l.diagram:[subject.si||subject.name,l.title,'පුහුණු වීම'];const diagramHtml='<div class="lesson-visual" role="img" aria-label="පාඩමේ රූප සටහන">'+diagramLabels.map((v,n)=>'<span class="diagram-node">'+v+'</span>'+(n<diagramLabels.length-1?'<b aria-hidden="true">→</b>':'')).join('')+'</div>';const keyPoints=(l.body||'').split(/(?<=[.!?])\\s+|\\n+/).map(x=>x.trim()).filter(x=>x.length>12).slice(0,4);const vocab=grade===6&&currentSubject==='english'?(grade6EnglishWordBank[l.title]||[]):[];const voiceTools='<div class="callout" style="margin:12px 0"><b>🔊 සම්පූර්ණ පාඩම හඬින් අසන්න</b><p>පාඩමේ හැඳින්වීම, සියලු පැහැදිලි කිරීම්, උදාහරණ, වචන, වැදගත් කරුණු සහ පුහුණු උපදෙස් සියල්ල අසන්න.</p><button class="action" id="speakLesson">▶ සියල්ල අසන්න</button> <button class="action" id="stopLessonVoice" style="background:#64748b">■ නවත්වන්න</button> <button class="action" id="slowerLesson" style="background:#64748b">− වේගය අඩු</button> <button class="action" id="fasterLesson" style="background:#64748b">+ වේගය වැඩි</button> <span data-voice-rate>වේගය 0.82×</span></div>';const vocabHtml=vocab.length?'<h3>🗣️ English Word Pronunciation / වචන උච්චාරණය</h3><div class="callout"><p>මුලින් වචනයේ ශබ්දය අසන්න. ඉන්පසු microphone බොත්තම ඔබා ඔබම කියා බලන්න. Browser එකේ microphone අවසරය අවශ්‍ය විය හැකිය.</p>'+vocab.map((v,n)=>'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0"><b>'+v[0]+'</b><span>('+v[1]+')</span><button class="action speak-word" data-word="'+n+'">🔊 අසන්න</button><button class="action say-word" data-word="'+n+'" style="background:#0f766e">🎙️ කියා බලන්න</button><small id="sayResult'+n+'" style="width:100%"></small></div>').join('')+'</div>':'';$('lessonContent').innerHTML='<h2>'+l.title+'</h2><p class="sub">Grade '+grade+' • '+subject.name+'</p>'+voiceTools+'<p><b>අද පාඩමේ අරමුණ / Lesson focus:</b> '+l.desc+'</p><h3>🖼️ පාඩමට අදාළ රූප සටහන</h3>'+diagramHtml+'<h3>📘 කෙටි සටහන</h3><div class="callout">'+l.body.replace(/\\n/g,'<br>')+'</div>'+vocabHtml+'<h3>⭐ මතක තබාගත යුතු වැදගත් කරුණු</h3><ul>'+keyPoints.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="callout"><b>💡 තමන්ම සිතා බලන්න</b><p>මෙම පාඩමේ අදහස ඔබේ දෛනික ජීවිතයේදී හමුවන අවස්ථාවක් සොයාගෙන, එය ඔබේම වචනවලින් පැහැදිලි කරන්න.</p></div><h3>අපි පුහුණු වෙමු / Practice</h3><p>මෙම පාඩමේ ප්‍රශ්න බැංකුවේ '+practiceBank.length+'ක් ඇත. මේ වාරයේ වෙනස් ප්‍රශ්න '+practice.length+'ක් පුහුණු වන්න. සෑම පිළිතුරකටම පැහැදිලි කිරීමක් ලැබේ.</p><button class="action" id="lessonQuiz">ප්‍රශ්න '+practice.length+'ට පිළිතුරු දෙන්න</button> <button class="action" id="markLesson" style="background:#16845b">'+(isLessonDone(subjectId,sourceIndex)?'✓ පාඩම සම්පූර්ණයි':'පාඩම සම්පූර්ණ කළා')+'</button>';show('lessonView');const fullLessonText=[l.title,'පාඩමේ අරමුණ',l.desc,'පාඩමේ සම්පූර්ණ අන්තර්ගතය',l.body,'මතක තබාගත යුතු වැදගත් කරුණු',...keyPoints,...(vocab.length?['English වචන සහ සිංහල තේරුම්',...vocab.map(v=>v[0]+': '+v[1])]:[]),'තමන්ම සිතා බලන්න','මෙම පාඩමේ අදහස ඔබේ දෛනික ජීවිතයේදී හමුවන අවස්ථාවක් සොයාගෙන, එය ඔබේම වචනවලින් පැහැදිලි කරන්න.','පුහුණු වීම','මෙම පාඩමට අදාළ ප්‍රශ්නවලට පිළිතුරු දෙන්න. සෑම පිළිතුරකටම පැහැදිලි කිරීමක් ලැබේ.'].join('. ');$('speakLesson').onclick=()=>speakLearningText(fullLessonText,language);$('stopLessonVoice').onclick=stopLearningVoice;$('slowerLesson').onclick=()=>changeLearningVoiceRate(-0.08);$('fasterLesson').onclick=()=>changeLearningVoiceRate(0.08);document.querySelectorAll('.speak-word').forEach(btn=>btn.onclick=()=>speakLearningText(vocab[Number(btn.dataset.word)][0],'en'));document.querySelectorAll('.say-word').forEach(btn=>btn.onclick=()=>practiseSpeaking(vocab[Number(btn.dataset.word)][0],'sayResult'+btn.dataset.word));$('lessonQuiz').onclick=()=>{stopLearningVoice();startQuiz(shuffled(practice),'lessonView',currentSubject)};$('markLesson').onclick=()=>{stopLearningVoice();markLessonDone(subjectId,sourceIndex)}}
+function openLesson(i){currentIndex=i;let l=currentLessons[i];const subjectId=l._subjectId||currentSubject;const sourceIndex=l._sourceIndex??i;currentSubject=subjectId;const practiceBank=buildLessonPractice(l,currentSubject);const practice=grade===6?selectFreshGradeSixPracticeSet(practiceBank,currentSubject,l,sourceIndex):shuffled(practiceBank);const subject=subjects.find(s=>s.id===currentSubject);const language=subject&&subject.lang==='si'?'si':'en';const diagramLabels=Array.isArray(l.diagram)&&l.diagram.length?l.diagram:[subject.si||subject.name,l.title,'පුහුණු වීම'];const diagramHtml='<div class="lesson-visual" role="img" aria-label="පාඩමේ රූප සටහන">'+diagramLabels.map((v,n)=>'<span class="diagram-node">'+v+'</span>'+(n<diagramLabels.length-1?'<b aria-hidden="true">→</b>':'')).join('')+'</div>';const keyPoints=(l.body||'').split(/(?<=[.!?])\\s+|\\n+/).map(x=>x.trim()).filter(x=>x.length>12).slice(0,4);const vocab=grade===6&&currentSubject==='english'?(grade6EnglishWordBank[l.title]||[]):[];const activityHtml=l.activity?'<h3>🧪 පාඩමට අදාළ ක්‍රියාකාරකම</h3><div class="callout">'+l.activity+'</div>':'';const voiceTools='<div class="callout" style="margin:12px 0"><b>🔊 සම්පූර්ණ පාඩම හඬින් අසන්න</b><p>පාඩමේ හැඳින්වීම, සියලු පැහැදිලි කිරීම්, උදාහරණ, වචන, වැදගත් කරුණු සහ පුහුණු උපදෙස් සියල්ල අසන්න.</p><button class="action" id="speakLesson">▶ සියල්ල අසන්න</button> <button class="action" id="stopLessonVoice" style="background:#64748b">■ නවත්වන්න</button> <button class="action" id="slowerLesson" style="background:#64748b">− වේගය අඩු</button> <button class="action" id="fasterLesson" style="background:#64748b">+ වේගය වැඩි</button> <span data-voice-rate>වේගය 0.82×</span></div>';const vocabHtml=vocab.length?'<h3>🗣️ English Word Pronunciation / වචන උච්චාරණය</h3><div class="callout"><p>මුලින් වචනයේ ශබ්දය අසන්න. ඉන්පසු microphone බොත්තම ඔබා ඔබම කියා බලන්න. Browser එකේ microphone අවසරය අවශ්‍ය විය හැකිය.</p>'+vocab.map((v,n)=>'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0"><b>'+v[0]+'</b><span>('+v[1]+')</span><button class="action speak-word" data-word="'+n+'">🔊 අසන්න</button><button class="action say-word" data-word="'+n+'" style="background:#0f766e">🎙️ කියා බලන්න</button><small id="sayResult'+n+'" style="width:100%"></small></div>').join('')+'</div>':'';$('lessonContent').innerHTML='<h2>'+l.title+'</h2><p class="sub">Grade '+grade+' • '+subject.name+'</p>'+voiceTools+'<p><b>අද පාඩමේ අරමුණ / Lesson focus:</b> '+l.desc+'</p><h3>🖼️ පාඩමට අදාළ රූප සටහන</h3>'+diagramHtml+'<h3>📘 කෙටි සටහන</h3><div class="callout">'+l.body.replace(/\\n/g,'<br>')+'</div>'+vocabHtml+'<h3>⭐ මතක තබාගත යුතු වැදගත් කරුණු</h3><ul>'+keyPoints.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+activityHtml+'<div class="callout"><b>💡 තමන්ම සිතා බලන්න</b><p>මෙම පාඩමේ අදහස ඔබේ දෛනික ජීවිතයේදී හමුවන අවස්ථාවක් සොයාගෙන, එය ඔබේම වචනවලින් පැහැදිලි කරන්න.</p></div><h3>අපි පුහුණු වෙමු / Practice</h3><p>මෙම පාඩමේ ප්‍රශ්න බැංකුවේ '+practiceBank.length+'ක් ඇත. මේ වාරයේ වෙනස් ප්‍රශ්න '+practice.length+'ක් පුහුණු වන්න. සෑම පිළිතුරකටම පැහැදිලි කිරීමක් ලැබේ.</p><button class="action" id="lessonQuiz">ප්‍රශ්න '+practice.length+'ට පිළිතුරු දෙන්න</button> <button class="action" id="markLesson" style="background:#16845b">'+(isLessonDone(subjectId,sourceIndex)?'✓ පාඩම සම්පූර්ණයි':'පාඩම සම්පූර්ණ කළා')+'</button>';show('lessonView');const fullLessonText=[l.title,'පාඩමේ අරමුණ',l.desc,'පාඩමේ සම්පූර්ණ අන්තර්ගතය',l.body,'මතක තබාගත යුතු වැදගත් කරුණු',...keyPoints,...(vocab.length?['English වචන සහ සිංහල තේරුම්',...vocab.map(v=>v[0]+': '+v[1])]:[]),'තමන්ම සිතා බලන්න','මෙම පාඩමේ අදහස ඔබේ දෛනික ජීවිතයේදී හමුවන අවස්ථාවක් සොයාගෙන, එය ඔබේම වචනවලින් පැහැදිලි කරන්න.','පුහුණු වීම','මෙම පාඩමට අදාළ ප්‍රශ්නවලට පිළිතුරු දෙන්න. සෑම පිළිතුරකටම පැහැදිලි කිරීමක් ලැබේ.'].join('. ');$('speakLesson').onclick=()=>speakLearningText(fullLessonText,language);$('stopLessonVoice').onclick=stopLearningVoice;$('slowerLesson').onclick=()=>changeLearningVoiceRate(-0.08);$('fasterLesson').onclick=()=>changeLearningVoiceRate(0.08);document.querySelectorAll('.speak-word').forEach(btn=>btn.onclick=()=>speakLearningText(vocab[Number(btn.dataset.word)][0],'en'));document.querySelectorAll('.say-word').forEach(btn=>btn.onclick=()=>practiseSpeaking(vocab[Number(btn.dataset.word)][0],'sayResult'+btn.dataset.word));$('lessonQuiz').onclick=()=>{stopLearningVoice();startQuiz(shuffled(practice),'lessonView',currentSubject)};$('markLesson').onclick=()=>{stopLearningVoice();markLessonDone(subjectId,sourceIndex)}}
 let quizTimerHandle=null,quizStartedAt=0,quizDurationSeconds=0,quizTimedOut=false;
 let savedScholarshipWrong=JSON.parse(localStorage.getItem('methulScholarshipWrong')||'[]');
 if(!Array.isArray(savedScholarshipWrong))savedScholarshipWrong=[];
