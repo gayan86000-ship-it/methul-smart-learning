@@ -56,8 +56,8 @@ jobs:
       - name: Publish APK download for the main app
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: methul-v2.0.2
-          name: Methul Smart Learning v2.0.2
+          tag_name: methul-v2.0.3
+          name: Methul Smart Learning v2.0.3
           body: Android APK for Methul Smart Learning. Download app-debug.apk and install it on your Android device.
           files: android/app/build/outputs/apk/debug/app-debug.apk
           make_latest: true
