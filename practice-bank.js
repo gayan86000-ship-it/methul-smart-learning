@@ -1,6 +1,6 @@
 /* Topic-based practice bank: 30 fresh questions per supported Mathematics lesson. */
 function buildLessonPractice(lesson, subjectId) {
-  if (subjectId !== 'math') return [lesson];
+  if (subjectId !== 'math') return Array.isArray(lesson.practiceQuestions) && lesson.practiceQuestions.length ? lesson.practiceQuestions : [lesson];
   const title=(lesson.title||'').toLowerCase();
   const questions=[];
   let seed=0;
