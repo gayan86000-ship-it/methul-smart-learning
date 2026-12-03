@@ -1,4 +1,4 @@
-const CACHE='methul-senula-v70';
+const CACHE='methul-senula-v71';
 const FILES=['./','./index.html','./practice-bank.js','./grade6-completion.js','./grade6-units.js','./phonics.js','./manifest.json','./icon.svg'];
 
 self.addEventListener('install',event=>{
