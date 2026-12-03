@@ -1,4 +1,4 @@
-const CACHE='methul-senula-v52';
+const CACHE='methul-senula-v53';
 const FILES=['./','./index.html','./practice-bank.js','./manifest.json','./icon.svg'];
 
 self.addEventListener('install',event=>{
