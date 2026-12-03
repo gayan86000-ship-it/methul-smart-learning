@@ -782,6 +782,7 @@ grade7Lessons.music_east=[grade7FirstLesson(
 /* Keep the selected Grade 7 dashboard to exactly these 12 subjects; Tamil second language remains Grade 6 only. */
 
 
+const grade10Lessons={g10_math:[],g10_science:[],g10_sinhala:[],g10_english:[],g10_history:[],g10_buddhism:[],g10_ict:[],g10_commerce:[],g10_dancing:[]};
 /* Grade 10: first complete lesson for each selected subject.
    Unit sequence checked against Sri Lanka e-Thaksalawa / NIE resources. */
 const g10Q=(q,a,correct,explain)=>({q,a,correct,explain});
@@ -899,7 +900,6 @@ g10Q('What is a formation?',['The arrangement of dancers in space','The loudness
 g10Q('What should dancers do before vigorous practice?',['Warm up','Skip all preparation','Practise on a slippery floor'],0,'A warm-up prepares the body and helps reduce injury risk.')
 ])];
 
-const grade10Lessons={g10_math:[],g10_science:[],g10_sinhala:[],g10_english:[],g10_history:[],g10_buddhism:[],g10_ict:[],g10_commerce:[],g10_dancing:[]};
 const getLessonBank = () => grade === 5 ? grade5Lessons : (grade === 7 ? grade7Lessons : (grade===10?grade10Lessons:lessons));
 
 const scholarshipPaper1=[
