@@ -1308,7 +1308,7 @@ const analogies=[
 ];
 for(let i=0;i<50;i++){const v=analogies[i%analogies.length];addScholarshipQ(scholarshipNew500P1,v[0]+' : '+v[1]+' :: '+v[2]+' : ?',v[3],['ගස','පොත','ජලය'],v[4],i+100,'scholarship-reasoning');}
 for(let i=0;i<50;i++){const start=2+(i%17),step=2+(i%8),n=start+step*4,ans=n+step;addScholarshipQ(scholarshipNew500P1,'රටාව සම්පූර්ණ කරන්න: '+[0,1,2,3,4].map(k=>start+step*k).join(', ')+', ...',ans,[ans+1,ans-step,ans+step*2], 'සෑම වාරයකම '+step+' බැගින් වැඩි වේ.',i+150,'scholarship-patterns');}
-for(let i=0;i<50;i++){const total=12+(i%20),front=2+(i%Math.min(8,total-2)),back=total-front+1;addScholarshipQ(scholarshipNew500P1,'පේළියක ළමුන් '+total+' දෙනෙකි. එක් ළමයෙකු ඉදිරියෙන් '+front+' වන ස්ථානයේ නම් පිටුපසින් කීවැනි ස්ථානයේද?',back,[back-1,back+1,total-front], 'පිටුපස ස්ථානය = මුළු ගණන − ඉදිරි ස්ථානය + 1.',i+200,'scholarship-reasoning');}
+for(let i=0;i<50;i++){const total=12+(i%20),front=2+(i%Math.min(8,total-2)),back=total-front+1;addScholarshipQ(scholarshipNew500P1,'පේළියක ළමුන් '+total+' දෙනෙකි. එක් ළමයෙකු ඉදිරියෙන් '+front+' වන ස්ථානයේ නම් පිටුපසින් කීවැනි ස්ථානයේද?',back,[back-1,back+1,back+2], 'පිටුපස ස්ථානය = මුළු ගණන − ඉදිරි ස්ථානය + 1.',i+200,'scholarship-reasoning');}
 // Paper II: numeracy, measurement, science, environment and general knowledge (250).
 for(let i=0;i<50;i++){const a=125+(i*17)%700,b=35+(i*29)%260,ans=a+b;addScholarshipQ(scholarshipNew500P2,a+' + '+b+' = ?',ans,[ans+7,ans-9,ans+13],'එකතු කළ විට '+ans+' ලැබේ.',i,'scholarship-maths');}
 for(let i=0;i<50;i++){const a=500+(i*23)%1200,b=40+(i*11)%Math.min(300,a-1),ans=a-b;addScholarshipQ(scholarshipNew500P2,a+' − '+b+' = ?',ans,[ans+8,ans-6,ans+12],'අඩු කළ විට '+ans+' ලැබේ.',i+50,'scholarship-maths');}
@@ -1325,7 +1325,7 @@ for(let i=0;i<25;i++){const v=fractionQs[i%fractionQs.length];addScholarshipQ(sc
 const measureQs=[
  ['1 මීටරයක සෙන්ටිමීටර කීයක් තිබේද?','100',['10','1000','50'],'මීටර 1 = සෙන්ටිමීටර 100.'],
  ['1 කිලෝග්‍රෑමයක ග්‍රෑම් කීයක් තිබේද?','1000',['100','10','500'],'කිලෝග්‍රෑම් 1 = ග්‍රෑම් 1000.'],
- ['පැය 1ක මිනිත්තු කීයක් තිබේද?','60',['30','100','ನ್ನು'],'පැය 1 = මිනිත්තු 60.'],
+ ['පැය 1ක මිනිත්තු කීයක් තිබේද?','60',['30','100','180'],'පැය 1 = මිනිත්තු 60.'],
  ['දින 1ක පැය කීයක් තිබේද?','24',['12','48','60'],'දිනකට පැය 24ක් ඇත.'],
  ['සතියක දින කීයක් තිබේද?','7',['5','6','8'],'සතියක දින 7කි.'],
  ['1 ලීටරයක මිලිලීටර් කීයක් තිබේද?','1000',['100','10','500'],'ලීටර් 1 = මිලිලීටර් 1000.'],
